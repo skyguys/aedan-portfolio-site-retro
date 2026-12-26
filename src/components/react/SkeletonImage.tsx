@@ -8,32 +8,6 @@ interface SkeletonImageProps extends ComponentPropsWithoutRef<'img'> {
 const frame1 = " | \n--- ---\n | "
 const frame2 = "\\ /\n   \n/ \\"
 
-// const frames = [
-//   `
-//   ███
-
-
-//   `,
-//   `
-//    ██
-//     █
-
-//   `,
-//   `
-//     █
-//     █
-//     █
-//   `,
-//   `
-
-//     █
-//    ██
-//   `
-// ];
-
-// const frames = [1, 2, 3, 4]
-
-
 export default function SkeletonImage({className = "", ...rest}: SkeletonImageProps) {
 
   const barWidth = 6;
@@ -69,7 +43,6 @@ export default function SkeletonImage({className = "", ...rest}: SkeletonImagePr
     for (let i = 0; i < frames - barWidth; i++){
       animFrame[i] = " ";
     }
-    console.log(frame);
     for (let i = Math.max(0, frame-barWidth); i < Math.min(frame, frames - barWidth); i++){
       animFrame[i] = "█";
     }

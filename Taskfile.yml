@@ -10,7 +10,7 @@ tasks:
       # - npx git-cliff -o CHANGELOG.md
       - task changelog
       - npx astro sync
-      - npm run dev -- --host
+      - npm run dev
   build:
     desc: Run build 
     dir: .

@@ -1,7 +1,8 @@
 ---
-import { getCollection, getEntry } from "astro:content";
 import "/src/styles/global.css";
 import { Navbar } from "@components/react/Navbar";
+import { Footer } from "@components/react/Footer";
+import EasterEgg from "@components/react/EasterEgg";
 
 const currentPath = Astro.url.pathname.toString();
 
@@ -22,12 +23,15 @@ const currentPath = Astro.url.pathname.toString();
   </head>
   <body>
     <div class="w-full h-full flex justify-center scrollbar-track-dark-green scrollbar-thumb-green">
-      <div class="w-[1920px] h-full flex justify-center bg-[linear-gradient(90deg,--alpha(var(--color-green)/0%)_20%,--alpha(var(--color-green)/10%)_40%,--alpha(var(--color-yellow)/10%)_60%,--alpha(var(--color-yellow)/0%)_80%)]">
+      <div class="max-w-[1920px] h-full flex justify-center bg-[linear-gradient(90deg,--alpha(var(--color-green)/0%)_20%,--alpha(var(--color-green)/10%)_40%,--alpha(var(--color-yellow)/10%)_60%,--alpha(var(--color-yellow)/0%)_80%)]">
         <div class="max-w-[960px] w-full min-h-screen p-4 md:p-8 bg-dark-green">
           <Navbar currentPath={currentPath} client:load />
-          <div class="mt-8 w-full">
+          <div class="my-4 w-full">
             <slot />
           </div>
+          <!-- Cannot have client:load because of cowsay -->
+          <Footer currentPath={currentPath}/>
+          <EasterEgg client:load></EasterEgg>
         </div>
       </div>
     </div>

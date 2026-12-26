@@ -1,3 +1,5 @@
+2026-12-26 | SkeletonImage component | Created custom skeleton image component with custom image loading animation
+
 2026-12-26 | Changelog location and scrollbars | Changed location of changelog file to resolve build error. Added colored scroll bars.
 
 2026-12-26 | ChangeLog & EasterEgg | Added Easter Egg toggle switch. Added changelog on the main webpage that is formatted from git log.

@@ -47,7 +47,7 @@ export default function ImageWindow({ images }: ImageWindowProps) {
             </p>
           </button>
           <button
-            onClick={() => {console.log("test"); updateIndex(false)}}
+            onClick={() => {updateIndex(false)}}
           >
             <p className="text-xl text-yellow  text-right  hover:bg-green hover:text-dark-green">&gt;&gt;</p>
           </button>
