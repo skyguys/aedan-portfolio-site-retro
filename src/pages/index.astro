@@ -1,13 +1,16 @@
 ---
 import Layout from "@layouts/Layout.astro";
 import AsciiHeading from "@components/astro/AsciiHeading.astro";
-import ImageWindow from "@components/astro/ImageWindow.astro";
+import ImageWindow from "@components/react/ImageWIndow";
 import { getCollection, getEntry } from "astro:content";
+import { loadAstroImages } from "@lib/mediaAssets";
 
 const hero = await getEntry("siteImages", "aedan-photo-1");
 const collection = await getCollection("siteImages");
-console.log(hero);
-console.log(collection);
+
+const aedanCarouselStrings = ["aedan-photo-3", "aedan-photo-2", "lahacks-photo"]
+const aedanCarouselImages = await loadAstroImages(aedanCarouselStrings)
+
 ---
 
 <Layout>
@@ -15,19 +18,25 @@ console.log(collection);
   <div class="flex justify-between mt-4 p-4 gap-4 border-2 text-green border-green border-dashed">
     <div class="w-2/5">
       <!-- <ImageWindow></ImageWindow> -->
-      <ImageWindow imageKey="aedan-photo-1" />
+      <ImageWindow images={aedanCarouselImages} client:load/>
     </div>
     <div class="w-3/5">
       <h2 class="text-2xl mb-2 text-yellow">ABOUT ME</h2>
       <p class="mb-2">
         Hi, I'm Aedan! I'm a recent computer science graduate from UC Irvine
-        based in the Los Angeles Metropolitan area. I currently work in Web
-        Development for a local fabrication company.
+        based in the Los Angeles Metropolitan area. I currently work on the
+        design, content, and implementation for the website of a local
+        fabrication company.
       </p>
       <p class="mb-2">
-        I am looking for roles in a Frontend, Backend, Fullstack, or Automation
-        environment. As of right now, I've been developing a lot using <span class="text-yellow">Python,
-        React, TypeScript, and Tailwind.</span>
+        I am looking for roles in a{" "}
+        <span class="text-yellow">
+          Frontend, Backend, Fullstack, or Automation
+        </span>{" "}
+        environment. As of right now, my preferred devleopment tools are {" "}
+        <span class="text-yellow">
+          Python, React, TypeScript, and Tailwind.
+        </span>
       </p>
       <p>
         If you would like to contact me for any reason, click the '/contact' tab

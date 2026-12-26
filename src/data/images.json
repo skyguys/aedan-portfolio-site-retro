@@ -8,5 +8,15 @@
     "id": "aedan-photo-2",
     "src": "/src/assets/aedan-grad.jpg",
     "alt": "A professional photo of Aedan taken in a cap and gown on a beach."
+  },
+  {
+    "id": "lahacks-photo",
+    "src": "/src/assets/lahacks.jpg",
+    "alt": "A photo of Aedan, two friends, and the Roblox Team at LA Hacks 2026."
+  },
+  {
+    "id": "aedan-photo-3",
+    "src": "/src/assets/mirror.jpeg",
+    "alt": "A mirror portrait of Aedan taken with a professional camera."
   }
 ]

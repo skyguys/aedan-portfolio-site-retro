@@ -4,5 +4,6 @@ tasks:
   dev:
     desc: Run development server.
     cmds:
+      - cowsay "moo moo bitch"
       - npx astro sync
       - npm run dev

@@ -3,6 +3,9 @@
 //   '/src/assets/*.{jpeg,jpg,png,gif}'
 // );
 
+import { getImage } from "astro:assets";
+import { getEntry } from "astro:content";
+
 // export interface Image{
 //   src: ImageMetadata | Promise<{ default: ImageMetadata }>;
 //   alt: string,
@@ -16,3 +19,18 @@
 // export const IMAGE_MAP: Map<string, Image> = new Map([
 //   ["aedan.jpg", {src: getImageSrc("aedan.jpg"), alt: "A portrait of Aedan."}]
 // ])
+
+export async function loadAstroImages(imageKeys: string[]){
+  const images = await Promise.all(imageKeys.map(async (imageKey) => {
+    const image = await getEntry("siteImages", imageKey);
+    if (image == undefined) {
+      throw Error(
+        `Image key ${imageKey} passed to ImageWindow component is invalid.`,
+      );
+    }
+    const optimizedImage = await getImage({src: image.data.src, widths: [400, 800, 1200]})
+    // console.log(optimizedImage);
+    return {...optimizedImage, alt: image.data.alt};
+  }))
+  return images;
+}

@@ -2,29 +2,28 @@
 import { Image } from "astro:assets";
 import { getEntry } from "astro:content";
 
-const { imageKey } = Astro.props;
-
-// const images = import.meta.glob<{ default: ImageMetadata }>(
-//   '/src/assets/*.{jpeg,jpg,png,gif}'
-// );
-
-// console.log(images);
-// console.log(await images["/src/assets/aedan.jpg"]());
-// console.log(await images["/src/assets/aedan.jpg"]);
-
-const image = await getEntry("siteImages", imageKey);
-if (image == undefined) {
-  throw Error(
-    `Image key ${imageKey} passed to ImageWindow component is invalid.`,
-  );
+interface Props{
+  imageKeys: string[]
 }
+
+const { imageKeys } = Astro.props;
+const images = await Promise.all(imageKeys.map(async (imageKey) => {
+  const image = await getEntry("siteImages", imageKey);
+  if (image == undefined) {
+    throw Error(
+      `Image key ${imageKey} passed to ImageWindow component is invalid.`,
+    );
+  }
+  return image;
+}))
+
+console.log(images);
+
 ---
 
-<!-- <Image width=300 height=300 class="object-cover w-full h-full" layout="full-width" src={image.data.src} alt="hello world!" /> -->
 
 <div class="h-full w-full flex flex-col min-h-0">
   <div class="border-2 shrink-0 flex flex-row-reverse">
-    <!-- <p class="text-right pr-1">X</p> -->
     <button>
       <p class="text-right pr-1">&gt;&gt;</p>
     </button>
@@ -32,12 +31,13 @@ if (image == undefined) {
       <p class="text-right pr-1">&lt;&lt;</p>
     </button>
   </div>
-
   <div class="border-2 h-full w-full relative overflow-hidden">
-    <Image
-      class="absolute inset-0 w-full h-full object-cover"
-      src={image.data.src}
-      alt="hello world!"
-    />
+    {images.map((image) => {
+      return (<Image
+        class="absolute inset-0 w-full h-full object-cover"
+        src={image.data.src}
+        alt="hello world!"
+      />)
+    })}
   </div>
 </div>
