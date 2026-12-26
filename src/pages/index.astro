@@ -1,11 +1,38 @@
 ---
-import Welcome from '../components/Welcome.astro';
-import Layout from '../layouts/Layout.astro';
+import Layout from "@layouts/Layout.astro";
+import AsciiHeading from "@components/astro/AsciiHeading.astro";
+import ImageWindow from "@components/astro/ImageWindow.astro";
+import { getCollection, getEntry } from "astro:content";
 
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+const hero = await getEntry("siteImages", "aedan-photo-1");
+const collection = await getCollection("siteImages");
+console.log(hero);
+console.log(collection);
 ---
 
 <Layout>
-	<Welcome />
+  <AsciiHeading heading="home" />
+  <div class="flex justify-between mt-4 p-4 gap-4 border-2 text-green border-green border-dashed">
+    <div class="w-2/5">
+      <!-- <ImageWindow></ImageWindow> -->
+      <ImageWindow imageKey="aedan-photo-1" />
+    </div>
+    <div class="w-3/5">
+      <h2 class="text-2xl mb-2 text-yellow">ABOUT ME</h2>
+      <p class="mb-2">
+        Hi, I'm Aedan! I'm a recent computer science graduate from UC Irvine
+        based in the Los Angeles Metropolitan area. I currently work in Web
+        Development for a local fabrication company.
+      </p>
+      <p class="mb-2">
+        I am looking for roles in a Frontend, Backend, Fullstack, or Automation
+        environment. As of right now, I've been developing a lot using <span class="text-yellow">Python,
+        React, TypeScript, and Tailwind.</span>
+      </p>
+      <p>
+        If you would like to contact me for any reason, click the '/contact' tab
+        above to send me a message!
+      </p>
+    </div>
+  </div>
 </Layout>

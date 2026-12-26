@@ -1,0 +1,12 @@
+[
+  {
+    "id": "aedan-photo-1",
+    "src": "/src/assets/aedan.jpg",
+    "alt": "Professional photograph of Aedan."
+  },
+  {
+    "id": "aedan-photo-2",
+    "src": "/src/assets/aedan-grad.jpg",
+    "alt": "A professional photo of Aedan taken in a cap and gown on a beach."
+  }
+]

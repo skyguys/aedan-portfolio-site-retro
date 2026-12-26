@@ -1,0 +1,14 @@
+---
+import figlet from "figlet";
+
+interface Props {
+  heading: string;
+}
+
+const {heading} = Astro.props;
+const title = await figlet.text(heading, {font: "Small Slant"});
+---
+
+<div class="border-2 border-dashed border-green">
+  <p style="white-space: pre" class="pl-8 text-sm text-yellow font-bold ">{title}</p>
+</div>

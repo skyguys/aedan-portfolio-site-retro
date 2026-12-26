@@ -1,0 +1,8 @@
+version: '3'
+
+tasks:
+  dev:
+    desc: Run development server.
+    cmds:
+      - npx astro sync
+      - npm run dev

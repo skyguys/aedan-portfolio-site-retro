@@ -1,3 +1,15 @@
+---
+import { getCollection, getEntry } from "astro:content";
+import "/src/styles/global.css"
+import { Navbar } from "@components/react/Navbar";
+
+const currentPath = Astro.url.pathname.toString();
+
+// const images = await getCollection('siteImages');
+// const hero = await getEntry('siteImages', 'aedan-photo-1');
+// console.log(hero);
+---
+
 <!doctype html>
 <html lang="en">
 	<head>
@@ -9,7 +21,19 @@
 		<title>Astro Basics</title>
 	</head>
 	<body>
-		<slot />
+    <div class="w-full h-full flex justify-center">
+      <!-- <div class="w-[960px] xl:w-3/5 2xl:max-w-[2000px]  h-full m-8 p-8 bg-dark-green "> -->
+      <!-- <div class="w-full h-full flex justify-center bg-[linear-gradient(90deg,#ef4444_0%,#f59e0b_25%,#10b981_50%,#3b82f6_75%,#8b5cf6_100%)]"> -->
+      <div class="w-[1920px] h-full flex justify-center bg-[linear-gradient(90deg,--alpha(var(--color-green)/0%)_20%,--alpha(var(--color-green)/10%)_40%,--alpha(var(--color-yellow)/10%)_60%,--alpha(var(--color-yellow)/0%)_80%)]">
+      <!-- <div class="w-full h-full flex justify-center"> -->
+        <div class="w-[960px] h-full p-8 bg-dark-green ">
+          <Navbar currentPath={currentPath} client:load></Navbar>
+          <div class="mt-8" >
+            <slot />
+          </div>
+        </div>
+      </div>
+    </div>
 	</body>
 </html>
 
