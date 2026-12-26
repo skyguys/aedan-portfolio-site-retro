@@ -9,6 +9,7 @@ const {heading} = Astro.props;
 const title = await figlet.text(heading, {font: "Small Slant"});
 ---
 
-<div class="border-2 border-dashed border-green">
-  <p style="white-space: pre" class="pl-8 text-sm text-yellow font-bold ">{title}</p>
+<div class="border-2 border-dashed border-green overflow-hidden relative">
+  <p style="white-space: pre" class="hidden md:block pl-8 text-sm text-yellow font-bold">{title}</p>
+  <p class="block md:hidden text-3xl p-4 text-yellow font-bold">{heading}</p>
 </div>

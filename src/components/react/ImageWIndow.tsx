@@ -3,12 +3,13 @@ import type { GetImageResult } from "astro";
 import { useRef, useState } from "react";
 
 export interface ImageWindowProps {
-  images: (GetImageResult & {alt: string})[];
+  images: (GetImageResult & {alt: string, id: string})[];
 }
 
 export default function ImageWindow({ images }: ImageWindowProps) {
 
   const [currentImage, setCurrentImage] = useState(0);
+  const [currentImageSrc, setCurrentImageSrc] = useState(images[0].id);
 
   function updateIndex(increment: boolean){
     let temp = currentImage 
@@ -25,25 +26,31 @@ export default function ImageWindow({ images }: ImageWindowProps) {
     }
 
     setCurrentImage(temp);
+    setCurrentImageSrc(images[temp].id);
   }
 
   
 
   return (
     <div className="h-full w-full flex flex-col min-h-0">
-      <div className="border-2 shrink-0 flex flex-row justify-end ">
-        <button
-          onClick={() => updateIndex(true)}
-        >
-          <p 
-            className="text-xl text-yellow text-right pr-1 hover:bg-green hover:text-dark-green">&lt;&lt;
-          </p>
-        </button>
-        <button
-          onClick={() => {console.log("test"); updateIndex(false)}}
-        >
-          <p className="text-xl text-yellow  text-right pr-1 hover:bg-green hover:text-dark-green">&gt;&gt;</p>
-        </button>
+      <div className="border-2 shrink-0 flex flex-row justify-between p-1 ">
+        <div>
+          <p className="truncate">{currentImageSrc}</p>
+        </div>
+        <div>
+          <button
+            onClick={() => updateIndex(true)}
+          >
+            <p 
+              className="text-xl text-yellow text-right  hover:bg-green hover:text-dark-green">&lt;&lt;
+            </p>
+          </button>
+          <button
+            onClick={() => {console.log("test"); updateIndex(false)}}
+          >
+            <p className="text-xl text-yellow  text-right  hover:bg-green hover:text-dark-green">&gt;&gt;</p>
+          </button>
+        </div>
       </div>
       <div className="border-2 h-full w-full relative overflow-hidden">
         {images.map((image, index) => (
@@ -55,7 +62,6 @@ export default function ImageWindow({ images }: ImageWindowProps) {
               srcSet={image.srcSet.attribute}
               alt={image.alt}
               loading="eager"
-              
             />
           )
         ))}

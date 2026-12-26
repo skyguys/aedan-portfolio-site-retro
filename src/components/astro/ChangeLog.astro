@@ -1,0 +1,23 @@
+---
+import * as changeLog from './CHANGELOG.md';
+const raw = await changeLog.rawContent().split('\n');
+
+---
+
+<div>
+  {raw.map((entry) => {
+    let [date, title, message] = entry.split('|');
+    if (title === undefined) return null;
+    if (message.trim().length === 0){
+      message = "No commit message provided." 
+    }
+    return (
+      <div class="mb-2">
+        <p class="text-yellow">{date} - {title}</p>
+        <p class="ml-2">{message}</p>
+      </div>
+
+    )
+  })}
+</div>
+

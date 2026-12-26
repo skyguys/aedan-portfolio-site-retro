@@ -1,6 +1,7 @@
 
 import { useState, useEffect } from "react";
 import { Navlink } from "@components/react/Navlink";
+import { easterEgg } from "@stores/featureStore";
 
 interface NavbarProps {
   currentPath: string;
@@ -21,6 +22,7 @@ async function getVisitorCount(): Promise<string>{
 
 export function Navbar({currentPath}: NavbarProps) {
   const [visitorCount, setVisitorCount] = useState("[...]");
+  const headerString = "aedanmagsombol.com aedanmagsombol.com ";
 
   useEffect(() => {
     
@@ -33,15 +35,27 @@ export function Navbar({currentPath}: NavbarProps) {
 
   return (
     <div>
-      <div className="flex justify-between ">
-        <h1 className="text-green text-3xl font-bold italic">
-          aedanmagsombol.com
-        </h1>
-        <h4 className="text-green text-lg italic">
+      <div className="md:h-12 w-full flex flex-col gap-4 md:flex-row justify-between ">
+        <div className="w-full h-8 md:w-2/3 relative overflow-hidden">
+          <h1 className="scroll-first text-green absolute whitespace-pre text-3xl font-bold italic">
+            {headerString}
+          </h1>
+          <h1 className="scroll-second text-green absolute whitespace-pre text-3xl font-bold italic">
+            {headerString}
+          </h1>
+        </div>
+
+        <h4 className="w-full md:w-1/3 text-green text-lg italic">
           You are visitor number {visitorCount}!
         </h4>
       </div>
-      <nav className="flex gap-8">
+      <button
+        onClick={() => {easterEgg.set(!easterEgg.get()); console.log(easterEgg.get())}}
+        className="text-green"
+      >
+        <p>Easter Egg Test</p>
+      </button>      
+      <nav className="flex flex-col md:flex-row md:gap-8">
         <Navlink normalizedPath={normalizedPath} link="/" text="/home" />
         <Navlink normalizedPath={normalizedPath} link="/portfolio" text="/portfolio" />
         <Navlink normalizedPath={normalizedPath} link="/photography" text="/photography" />

@@ -1,6 +1,6 @@
 ---
 import { getCollection, getEntry } from "astro:content";
-import "/src/styles/global.css"
+import "/src/styles/global.css";
 import { Navbar } from "@components/react/Navbar";
 
 const currentPath = Astro.url.pathname.toString();
@@ -12,33 +12,32 @@ const currentPath = Astro.url.pathname.toString();
 
 <!doctype html>
 <html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro Basics</title>
-	</head>
-	<body>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" />
+    <meta name="generator" content={Astro.generator} />
+    <title>Astro Basics</title>
+  </head>
+  <body>
     <div class="w-full h-full flex justify-center">
       <div class="w-[1920px] h-full flex justify-center bg-[linear-gradient(90deg,--alpha(var(--color-green)/0%)_20%,--alpha(var(--color-green)/10%)_40%,--alpha(var(--color-yellow)/10%)_60%,--alpha(var(--color-yellow)/0%)_80%)]">
-        <div class="w-[960px] h-full p-8 bg-dark-green ">
-          <Navbar currentPath={currentPath} client:load></Navbar>
-          <div class="mt-8" >
+        <div class="max-w-[960px] w-full min-h-screen p-4 md:p-8 bg-dark-green">
+          <Navbar currentPath={currentPath} client:load />
+          <div class="mt-8 w-full">
             <slot />
           </div>
         </div>
       </div>
     </div>
-	</body>
+  </body>
 </html>
 
 <style>
-	html,
-	body {
-		margin: 0;
-		width: 100%;
-		height: 100%;
-	}
+  html,
+  body {
+    margin: 0;
+    width: 100%;
+  }
 </style>

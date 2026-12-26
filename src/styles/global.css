@@ -34,3 +34,33 @@
     background-attachment: fixed;
   }
 }
+
+.scroll-first{
+  transform: translateX(100%);
+  animation: scrollFirst 10s linear infinite;
+}
+
+.scroll-second{
+  transform:translateX(0%);
+  animation: scrollSecond 10s linear infinite;
+}
+
+@keyframes scrollSecond{
+  0% {
+    transform: translateX(0%);
+  }
+  
+  100% {
+    transform: translateX(-100%);
+  }
+}
+
+@keyframes scrollFirst{
+  0% {
+    transform: translateX(100%);
+  }
+
+  100%{ 
+    transform: translateX(0%);
+  }
+}

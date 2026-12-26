@@ -1,0 +1,5 @@
+2026-12-25 | ImageWindow component | Moved image to its own component imageWindow with forward/prev buttons.
+
+2026-12-25 | Basic website layout | Created basic website layout and sample components
+
+2026-09-05 | "Initial commit from Astro" | 

@@ -2,25 +2,33 @@
 import Layout from "@layouts/Layout.astro";
 import AsciiHeading from "@components/astro/AsciiHeading.astro";
 import ImageWindow from "@components/react/ImageWIndow";
-import { getCollection, getEntry } from "astro:content";
+import { UnderConstruction } from "@components/react/UnderConstruction";
+import ChangeLog from "@components/astro/ChangeLog.astro";
+
 import { loadAstroImages } from "@lib/mediaAssets";
 
-const hero = await getEntry("siteImages", "aedan-photo-1");
-const collection = await getCollection("siteImages");
-
-const aedanCarouselStrings = ["aedan-photo-3", "aedan-photo-2", "lahacks-photo"]
-const aedanCarouselImages = await loadAstroImages(aedanCarouselStrings)
-
+const aedanCarouselStrings = [
+  "aedan-photo-3",
+  "aedan-photo-2",
+  "lahacks-photo",
+];
+const websiteInspirations = [
+  "https://www.amoeba.com/",
+  "https://awawawa.world/",
+  "https://museum.lingscars.com/",
+  "https://neocities.org/"
+]
+const aedanCarouselImages = await loadAstroImages(aedanCarouselStrings);
 ---
 
 <Layout>
   <AsciiHeading heading="home" />
-  <div class="flex justify-between mt-4 p-4 gap-4 border-2 text-green border-green border-dashed">
-    <div class="w-2/5">
+  <div class="flex flex-col md:flex-row justify-between mt-4 p-4 gap-4 border-2 text-green border-green border-dashed">
+    <div class="w-full h-80 md:w-2/5 md:h-auto">
       <!-- <ImageWindow></ImageWindow> -->
-      <ImageWindow images={aedanCarouselImages} client:load/>
+      <ImageWindow images={aedanCarouselImages} client:load />
     </div>
-    <div class="w-3/5">
+    <div class="w-full md:w-3/5">
       <h2 class="text-2xl mb-2 text-yellow">ABOUT ME</h2>
       <p class="mb-2">
         Hi, I'm Aedan! I'm a recent computer science graduate from UC Irvine
@@ -33,7 +41,8 @@ const aedanCarouselImages = await loadAstroImages(aedanCarouselStrings)
         <span class="text-yellow">
           Frontend, Backend, Fullstack, or Automation
         </span>{" "}
-        environment. As of right now, my preferred devleopment tools are {" "}
+        environment anywhere in the United States. As of right now, my preferred
+        devleopment tools are{" "}
         <span class="text-yellow">
           Python, React, TypeScript, and Tailwind.
         </span>
@@ -42,6 +51,43 @@ const aedanCarouselImages = await loadAstroImages(aedanCarouselStrings)
         If you would like to contact me for any reason, click the '/contact' tab
         above to send me a message!
       </p>
+    </div>
+  </div>
+  <div class="flex justify-between mt-4">
+    <div class="flex flex-col md:flex-row w-full gap-4">
+      <div class="w-full md:w-1/2 border-2 p-4 text-green border-green border-dashed">
+        <h2 class="text-2xl mb-2 text-yellow">Website Design Language</h2>
+        <p class="mb-2">
+          Lately, I've been finding myself reminiscing the old internet a bit.
+          Memories of going onto noggin.com to play Flash games or looking up
+          'Big Girls Don't Cry' by Fergie on Youtube. The aesthetic of plain
+          HTML websites with Times New Roman and blue links everywhere.
+        </p>
+        <p class="mb-2">
+          In this reflection, I've become nostalgic for the old internet. Thus,
+          I decided to revamp my website into one that is a homage that
+          long-lost era with a modern tech-stack{" "}
+          <span class="text-yellow">(React, Astro, Tailwind).</span>
+        </p>
+        <p class="mb-2">
+          Thus, this website came out of that yearning. Here are a few of my inspirations:
+        </p>
+        <ul>
+          {websiteInspirations.map((site) => {
+            return <li class="ml-2"><a class="text-red underline hover:text-green" href={site} target="_blank">{site}</a></li>
+          })}
+        </ul>
+      </div>
+      <div class="w-full md:w-1/2 border-2 p-4 text-green border-green border-dashed">
+        <!-- <Image
+          src={underConstruction}
+          alt="test123"
+        >
+        </Image> -->
+        <h2 class="text-2xl mb-2 text-yellow">Changelog</h2>
+        <ChangeLog></ChangeLog>
+        <UnderConstruction client:load></UnderConstruction >
+      </div>
     </div>
   </div>
 </Layout>
