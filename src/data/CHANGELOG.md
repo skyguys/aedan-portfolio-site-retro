@@ -1,3 +1,5 @@
+2026-12-26 | Changelog location and scrollbars | Changed location of changelog file to resolve build error. Added colored scroll bars.
+
 2026-12-26 | ChangeLog & EasterEgg | Added Easter Egg toggle switch. Added changelog on the main webpage that is formatted from git log.
 
 2026-12-25 | ImageWindow component | Moved image to its own component imageWindow with forward/prev buttons.

@@ -1,6 +1,7 @@
 
 import type { GetImageResult } from "astro";
 import { useRef, useState } from "react";
+import SkeletonImage from "./SkeletonImage";
 
 export interface ImageWindowProps {
   images: (GetImageResult & {alt: string, id: string})[];
@@ -55,7 +56,7 @@ export default function ImageWindow({ images }: ImageWindowProps) {
       <div className="border-2 h-full w-full relative overflow-hidden">
         {images.map((image, index) => (
           currentImage === index && (
-            <img
+            <SkeletonImage
               key={index}
               className="absolute inset-0 w-full h-full object-cover"
               src={image.src}
