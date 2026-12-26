@@ -23,6 +23,9 @@
       ],
       "@stores/*": [
         "./src/stores/*"
+      ],
+      "@data/*": [
+        "./src/data/*"
       ]
     },
     "jsx": "react-jsx",

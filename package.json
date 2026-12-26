@@ -7,7 +7,6 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "changelog": "git log --date=short --pretty=format:'%ad %s | %b' > CHANGELOG.md",
     "build": "astro build",
     "preview": "astro preview",
     "astro": "astro"

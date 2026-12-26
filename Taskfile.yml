@@ -5,9 +5,20 @@ tasks:
     desc: Run development server.
     dir: .
     cmds:
-      - cowsay "moo moo bitch"
+      - cowsay "task dev"
       # - ./node_modules/.bin/git-cliff -o CHANGELOG.md
       # - npx git-cliff -o CHANGELOG.md
-      - git log --date=short --pretty=format:"%ad | %s | %b" > CHANGELOG.md
+      - task changelog
       - npx astro sync
-      - npm run dev
+      - npm run dev -- --host
+  build:
+    desc: Run build 
+    dir: .
+    cmds:
+      - cowsay "task build"
+      - task changelog
+      - npm run build
+  changelog:
+    dir: .
+    cmds:
+      - git log --date=short --pretty=format:"%ad | %s | %b" > ./src/data/CHANGELOG.md

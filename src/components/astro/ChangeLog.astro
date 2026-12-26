@@ -1,5 +1,5 @@
 ---
-import * as changeLog from './CHANGELOG.md';
+import * as changeLog from '@data/CHANGELOG.md';
 const raw = await changeLog.rawContent().split('\n');
 
 ---
@@ -16,7 +16,6 @@ const raw = await changeLog.rawContent().split('\n');
         <p class="text-yellow">{date} - {title}</p>
         <p class="ml-2">{message}</p>
       </div>
-
     )
   })}
 </div>

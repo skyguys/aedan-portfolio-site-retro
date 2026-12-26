@@ -22,7 +22,7 @@
 
 @layer base {
   html, body {
-    font-family: Jetbrains Mono, monospace, Arial;
+    font-family: Jetbrains Mono, monospace;
     background-color: #0a0a05;
 
     /* Fill has %23 encoding for # */
