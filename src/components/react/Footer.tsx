@@ -3,6 +3,7 @@ import { Navlink } from "@components/react/Navlink";
 import { easterEgg } from "@stores/featureStore";
 import cowsay from 'cowsay';
 import { useState } from "react";
+import { UnderConstruction } from "./UnderConstruction";
 
 
 interface FooterProps {
@@ -48,7 +49,7 @@ export function Footer({ currentPath }: FooterProps) {
       */}
       <div className="w-0 text-yellow whitespace-pre">
         {message}
-      </div> 
+      </div>
     </footer>
   )
 }

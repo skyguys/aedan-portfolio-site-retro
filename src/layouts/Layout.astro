@@ -3,6 +3,8 @@ import "/src/styles/global.css";
 import { Navbar } from "@components/react/Navbar";
 import { Footer } from "@components/react/Footer";
 import EasterEgg from "@components/react/EasterEgg";
+import UnderConstruction from "@components/react/UnderConstruction";
+import Section from "@components/astro/Section.astro";
 
 const currentPath = Astro.url.pathname.toString();
 
@@ -26,11 +28,16 @@ const currentPath = Astro.url.pathname.toString();
       <div class="max-w-[1920px] h-full flex justify-center bg-[linear-gradient(90deg,--alpha(var(--color-green)/0%)_20%,--alpha(var(--color-green)/10%)_40%,--alpha(var(--color-yellow)/10%)_60%,--alpha(var(--color-yellow)/0%)_80%)]">
         <div class="max-w-[960px] w-full min-h-screen p-4 md:p-8 bg-dark-green">
           <Navbar currentPath={currentPath} client:load />
-          <div class="my-4 w-full">
+          <Section className="w-full" margin={true}>
             <slot />
-          </div>
+          </Section>
           <!-- Cannot have client:load because of cowsay -->
-          <Footer currentPath={currentPath}/>
+           <Section margin={true}>
+            <Footer currentPath={currentPath}/>
+           </Section>
+          <Section margin={true}>
+            <UnderConstruction client:load></UnderConstruction>
+          </Section>
           <EasterEgg client:load></EasterEgg>
         </div>
       </div>

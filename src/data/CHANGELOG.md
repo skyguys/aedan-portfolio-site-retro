@@ -1,3 +1,5 @@
+2026-12-26 | EasterEgg fixes | Modified easter egg boolean storage to use persistentAtoms to be persistent across pages. Moved button to ???
+
 2026-12-26 | SkeletonImage component | Created custom skeleton image component with custom image loading animation
 
 2026-12-26 | Changelog location and scrollbars | Changed location of changelog file to resolve build error. Added colored scroll bars.
