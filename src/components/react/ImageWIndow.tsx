@@ -36,20 +36,20 @@ export default function ImageWindow({ images }: ImageWindowProps) {
     <div className="h-full w-full flex flex-col min-h-0">
       <div className="border-2 shrink-0 flex flex-row justify-between p-1 ">
         <div>
-          <p className="truncate">{currentImageSrc}</p>
+          <span className="truncate">{currentImageSrc}</span>
         </div>
         <div>
           <button
             onClick={() => updateIndex(true)}
           >
-            <p 
+            <span
               className="text-xl text-yellow text-right  hover:bg-green hover:text-dark-green">&lt;&lt;
-            </p>
+            </span>
           </button>
           <button
             onClick={() => {updateIndex(false)}}
           >
-            <p className="text-xl text-yellow  text-right  hover:bg-green hover:text-dark-green">&gt;&gt;</p>
+            <span className="text-xl text-yellow  text-right  hover:bg-green hover:text-dark-green">&gt;&gt;</span>
           </button>
         </div>
       </div>

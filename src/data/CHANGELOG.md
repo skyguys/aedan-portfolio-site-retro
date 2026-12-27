@@ -1,3 +1,5 @@
+2026-12-26 | Link component | Added link component to standardize links
+
 2026-12-26 | Section Component | Added section component to standardize classse for each section
 
 2026-12-26 | EasterEgg fixes | Modified easter egg boolean storage to use persistentAtoms to be persistent across pages. Moved button to ???

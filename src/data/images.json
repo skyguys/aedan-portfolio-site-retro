@@ -18,5 +18,15 @@
     "id": "aedan-photo-3",
     "src": "/src/assets/mirror.jpeg",
     "alt": "A mirror portrait of Aedan taken with a professional camera."
+  },
+  {
+    "id": "openneg-1",
+    "src": "/src/assets/openneg1.png",
+    "alt": "test123"
+  },
+  {
+    "id": "openneg-2",
+    "src": "/src/assets/openneg2.png",
+    "alt": "test123"
   }
 ]

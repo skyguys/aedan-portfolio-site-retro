@@ -7,7 +7,14 @@ interface NavlinkProps {
 }
 
 function getLinkClass(normalizedPath: string, path: string): string {
-  const isActive = normalizedPath === path.replace(/\/$/, "");
+  const normalizedPathSplit = normalizedPath.split('/')
+  // home page default (/)
+  let isActive = normalizedPath === path.replace(/\/$/, "");
+  if (normalizedPathSplit.length > 1){
+    // other pages (/ x / y / z)
+    isActive = '/' + normalizedPath.split('/')[1] === path.replace(/\/$/, "");
+  }
+
   return isActive ? 'text-yellow font-bold underline' : 'text-red';
 }
 

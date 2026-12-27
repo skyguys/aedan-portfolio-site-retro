@@ -1,0 +1,54 @@
+---
+import { getCollection, render } from "astro:content";
+import BaseLayout from "../../layouts/Layout.astro";
+import AsciiHeading from "@components/astro/AsciiHeading.astro";
+import Section from "@components/astro/Section.astro";
+import { loadAstroImages } from "@lib/mediaAssets";
+import ImageWindow from "@components/react/ImageWIndow";
+
+export async function getStaticPaths() {
+  const posts = await getCollection("projects");
+
+  return posts.map((post) => ({
+    params: { slug: post.id },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const bulletpoints: string[] = post.data.bulletpoints; 
+const carouselImages = await loadAstroImages(post.data.images);
+
+---
+
+<BaseLayout title={post.data.title}>
+  <div>
+    <AsciiHeading heading={post.data.title.toLowerCase()}>
+      <div>
+        <h2 class="text-yellow text-2xl">{post.data.title_additional_info}</h2>
+        <p>{post.data.description}</p>
+      </div>
+    </AsciiHeading>
+    <Section border={true} color="green" margin={true} padding={true}>
+      <div class="flex">
+        <h2 class="w-2/3 text-yellow text-2xl">{post.data.tools}</h2>
+        <p class="w-1/3 text-right">{post.data.date_range}</p>
+      </div>
+      <p>
+        <p>{post.data.description_long}</p>
+      </p>
+      <ul>
+        {bulletpoints.map((bullet) => {
+          return (<li class="ml-2">
+            <p set:html={bullet}></p>
+          </li>)
+        })}
+      </ul>
+      <div class="h-150">
+      <ImageWindow images={carouselImages} client:load>
+      </ImageWindow>
+      </div>
+
+    </Section>
+  </div>
+</BaseLayout>
