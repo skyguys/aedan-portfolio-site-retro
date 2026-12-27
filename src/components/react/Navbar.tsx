@@ -1,7 +1,6 @@
 
 import { useState, useEffect } from "react";
 import { Navlink } from "@components/react/Navlink";
-import { easterEgg } from "@stores/featureStore";
 
 interface NavbarProps {
   currentPath: string;
@@ -48,13 +47,7 @@ export function Navbar({currentPath}: NavbarProps) {
         <h4 className="w-full md:w-1/3 text-green text-lg italic">
           You are visitor number {visitorCount}!
         </h4>
-      </div>
-      <button
-        onClick={() => {easterEgg.set(!easterEgg.get()); console.log(easterEgg.get())}}
-        className="text-green"
-      >
-        <p>Easter Egg Test</p>
-      </button>      
+      </div>   
       <nav className="flex flex-col md:flex-row md:gap-8">
         <Navlink normalizedPath={normalizedPath} link="/" text="/home" />
         <Navlink normalizedPath={normalizedPath} link="/portfolio" text="/portfolio" />

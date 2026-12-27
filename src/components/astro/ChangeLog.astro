@@ -4,7 +4,7 @@ const raw = await changeLog.rawContent().split('\n');
 
 ---
 
-<div>
+<div class="flex flex-col gap-2">
   {raw.map((entry) => {
     let [date, title, message] = entry.split('|');
     if (title === undefined) return null;
@@ -12,7 +12,7 @@ const raw = await changeLog.rawContent().split('\n');
       message = "No commit message provided." 
     }
     return (
-      <div class="mb-2">
+      <div>
         <p class="text-yellow">{date} - {title}</p>
         <p class="ml-2">{message}</p>
       </div>

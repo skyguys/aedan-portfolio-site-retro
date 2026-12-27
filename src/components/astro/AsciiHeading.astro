@@ -1,5 +1,6 @@
 ---
 import figlet from "figlet";
+import Section from "./Section.astro";
 
 interface Props {
   heading: string;
@@ -9,7 +10,13 @@ const {heading} = Astro.props;
 const title = await figlet.text(heading, {font: "Small Slant"});
 ---
 
-<div class="border-2 border-dashed border-green overflow-hidden relative">
-  <p style="white-space: pre" class="hidden md:block pl-8 text-sm text-yellow font-bold">{title}</p>
-  <p class="block md:hidden text-3xl p-4 text-yellow font-bold">{heading}</p>
-</div>
+<Section 
+  className="overflow-hidden relative flex flex-col gap-2"
+  padding={true}
+  border={true}
+  color="green"
+>
+  <span class="whitespace-pre hidden md:block text-sm text-yellow font-bold">{title}</span>
+  <span class="block md:hidden text-3xl text-yellow font-bold">{heading}</span>
+  <slot />
+</Section>

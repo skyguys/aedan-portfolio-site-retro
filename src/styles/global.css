@@ -33,6 +33,10 @@
     background-repeat: repeat; 
     background-attachment: fixed;
   }
+
+  p {
+    margin-bottom: 0.5rem; 
+  }
 }
 
 .scroll-first{

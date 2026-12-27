@@ -1,3 +1,15 @@
+2026-12-27 | Image Window Modal | Added modal when clicking on the image window component. Added alt text, left/right navigation, and close and download buttons.
+
+2026-12-27 | Slug for portfolio | Created content config for portfolio projects. Added slug page with a temporary format
+
+2026-12-26 | Link component | Added link component to standardize links
+
+2026-12-26 | Section Component | Added section component to standardize classse for each section
+
+2026-12-26 | EasterEgg fixes | Modified easter egg boolean storage to use persistentAtoms to be persistent across pages. Moved button to ???
+
+2026-12-26 | SkeletonImage component | Created custom skeleton image component with custom image loading animation
+
 2026-12-26 | Changelog location and scrollbars | Changed location of changelog file to resolve build error. Added colored scroll bars.
 
 2026-12-26 | ChangeLog & EasterEgg | Added Easter Egg toggle switch. Added changelog on the main webpage that is formatted from git log.

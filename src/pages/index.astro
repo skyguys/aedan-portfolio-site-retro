@@ -2,10 +2,11 @@
 import Layout from "@layouts/Layout.astro";
 import AsciiHeading from "@components/astro/AsciiHeading.astro";
 import ImageWindow from "@components/react/ImageWIndow";
-import { UnderConstruction } from "@components/react/UnderConstruction";
 import ChangeLog from "@components/astro/ChangeLog.astro";
 
 import { loadAstroImages } from "@lib/mediaAssets";
+import Section from "@components/astro/Section.astro";
+import Link from "@components/react/Link";
 
 const aedanCarouselStrings = [
   "aedan-photo-3",
@@ -16,27 +17,33 @@ const websiteInspirations = [
   "https://www.amoeba.com/",
   "https://awawawa.world/",
   "https://museum.lingscars.com/",
-  "https://neocities.org/"
-]
+  "https://neocities.org/",
+];
 const aedanCarouselImages = await loadAstroImages(aedanCarouselStrings);
 ---
 
 <Layout>
   <AsciiHeading heading="home" />
-  <div class="flex flex-col md:flex-row justify-between mt-4 p-4 gap-4 border-2 text-green border-green border-dashed">
+  <Section
+    className="flex flex-col md:flex-row justify-between gap-4"
+    color="green"
+    margin={true}
+    padding={true}
+    border={true}
+  >
     <div class="w-full h-80 md:w-2/5 md:h-auto">
       <!-- <ImageWindow></ImageWindow> -->
       <ImageWindow images={aedanCarouselImages} client:load />
     </div>
     <div class="w-full md:w-3/5">
       <h2 class="text-2xl mb-2 text-yellow">ABOUT ME</h2>
-      <p class="mb-2">
+      <p>
         Hi, I'm Aedan! I'm a recent computer science graduate from UC Irvine
         based in the Los Angeles Metropolitan area. I currently work on the
         design, content, and implementation for the website of a local
         fabrication company.
       </p>
-      <p class="mb-2">
+      <p>
         I am looking for roles in a{" "}
         <span class="text-yellow">
           Frontend, Backend, Fullstack, or Automation
@@ -52,47 +59,66 @@ const aedanCarouselImages = await loadAstroImages(aedanCarouselStrings);
         above to send me a message!
       </p>
     </div>
-  </div>
-  <div class="flex md:flex-row justify-between mt-4 md:max-h-100">
+  </Section>
+  <Section
+    className="flex md:flex-row justify-between md:max-h-100"
+    margin={true}
+  >
     <div class="flex flex-col md:flex-row w-full gap-4">
-    
       <!-- <div class="w-full md:w-1/2 border-2 p-4 text-green border-green border-dashed flex-col flex-1"> -->
-      <div class="overflow-y-auto border-2 p-4 w-2/3 text-green border-green border-dashed">
+      <Section
+        className="overflow-y-auto md:w-2/3"
+        padding={true}
+        color="green"
+        border={true}
+      >
         <h2 class="text-2xl mb-2 text-yellow">Website Design Language</h2>
-        <p class="mb-2">
+        <p>
           Lately, I've been finding myself reminiscing the old internet a bit.
           Memories of going onto noggin.com to play Flash games or looking up
           'Big Girls Don't Cry' by Fergie on Youtube. The aesthetic of plain
           HTML websites with Times New Roman and blue links everywhere.
         </p>
-        <p class="mb-2">
+        <p>
           In this reflection, I've become nostalgic for the old internet. Thus,
           I decided to revamp my website into one that is a homage that
           long-lost era with a modern tech-stack{" "}
           <span class="text-yellow">(React, Astro, Tailwind).</span>
         </p>
-        <p class="mb-2">
-          Thus, this website came out of that yearning. Here are a few of my inspirations:
+        <p>
+          Thus, this website came out of that yearning. Here are a few of my
+          inspirations:
         </p>
         <ul>
           {websiteInspirations.map((site) => {
-            return <li class="ml-2"><a class="text-red underline hover:text-green" href={site} target="_blank">{site}</a></li>
+            return (
+              <li class="ml-2">
+                <Link
+                  className="wrap-anywhere"
+                  href={site}
+                  newTab={true}
+                >
+                  {site}
+                </Link>
+              </li>
+            );
           })}
         </ul>
-      </div>
-      <div class="overflow-y-auto border-2 p-4 w-1/3 text-green border-green border-dashed">
+      </Section>
+      <Section 
+        className="overflow-y-auto md:w-1/3"
+        border={true}
+        padding={true}
+        color="green"
+      >
         <!-- <Image
           src={underConstruction}
           alt="test123"
         >
         </Image> -->
         <h2 class="text-2xl mb-2 text-yellow">Changelog</h2>
-        <ChangeLog></ChangeLog>
-        <UnderConstruction client:load></UnderConstruction >
-        <UnderConstruction client:load></UnderConstruction >
-        <UnderConstruction client:load></UnderConstruction >
-        <UnderConstruction client:load></UnderConstruction >
-      </div>
+        <ChangeLog />
+    </Section>
     </div>
-  </div>
+  </Section>
 </Layout>
