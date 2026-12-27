@@ -2,17 +2,19 @@
 import { useEffect, useState, type ComponentPropsWithoutRef } from 'react';
 
 interface SkeletonImageProps extends ComponentPropsWithoutRef<'img'> {
+
   className?: string;
 }
 
 const frame1 = " | \n--- ---\n | "
 const frame2 = "\\ /\n   \n/ \\"
 
-export default function SkeletonImage({className = "", ...rest}: SkeletonImageProps) {
+export default function SkeletonImage({children, className = "", ...rest}: SkeletonImageProps) {
 
   const barWidth = 6;
   const frames = 20;
 
+  const [load, setLoad] = useState(false);
   const [frame, setFrame] = useState<number>(0);
   const [currentFrame, setCurrentFrame] = useState<string>(" ".repeat(frames));
 
@@ -51,16 +53,18 @@ export default function SkeletonImage({className = "", ...rest}: SkeletonImagePr
 
 
   return (
-    <>
+    <div className="relative w-full h-full">
       <img
-        className={className}
+        className={`${className} z-10`}
+        onLoad={() => setLoad(true)}
         {...rest}
       >
       </img>
-      <div className="text-yellow whitespace-pre-wrap w-full h-full flex flex-col gap-2 justify-center items-center">
+      {!load && <div className="text-yellow whitespace-pre-wrap absolute inset-0 w-full h-full flex flex-col gap-2 justify-center items-center">
         <p>Loading Image...</p>
         <p>{currentFrame}</p>
-      </div>
-    </>
+      </div>}
+      {children}
+    </div>
   )
 }

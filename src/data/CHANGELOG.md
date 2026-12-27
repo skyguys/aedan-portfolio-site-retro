@@ -1,3 +1,5 @@
+2026-12-27 | Slug for portfolio | Created content config for portfolio projects. Added slug page with a temporary format
+
 2026-12-26 | Link component | Added link component to standardize links
 
 2026-12-26 | Section Component | Added section component to standardize classse for each section
