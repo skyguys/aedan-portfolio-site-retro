@@ -27,4 +27,24 @@ const projects = defineCollection({
   }),
 })
 
-export const collections = { siteImages, projects };
+const work = defineCollection({
+  loader: glob({ base: './src/content/work', pattern: '**/*.{md,mdx}' }),
+    schema: z.object({
+    title: z.string(),
+    bulletpoints: z.array(z.string()),
+    primary_info: z.string(),
+    secondary_info: z.string(),
+    tertiary_info: z.string().optional()
+  })
+})
+
+const tools = defineCollection({
+  loader:  glob({ base: './src/content/tools', pattern: '**/*.{md,mdx}' }),
+  schema: z.object({
+    class_name: z.string(),
+    class_name_alt: z.string().optional(),
+    title: z.string()
+  })
+})
+
+export const collections = { siteImages, projects, work, tools };

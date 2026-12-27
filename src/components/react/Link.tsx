@@ -5,9 +5,10 @@ interface LinkProps{
   className?: string;
   href?: string;
   newTab?: boolean;
+  underline?: boolean;
 }
 
-export default function Link({ children, className = "", href = "", newTab = false}: LinkProps){
+export default function Link({ children, className = "", href = "", newTab = false, underline = true}: LinkProps){
   
   let target="";
   if (newTab){
@@ -16,7 +17,7 @@ export default function Link({ children, className = "", href = "", newTab = fal
   
   return (
     <a
-      className={`text-red underline hover:text-green ${className}`}
+      className={`text-red ${underline ? "underline" : ""} hover:text-green ${className}`}
       href={href}
       target={target}
     >

@@ -1,3 +1,5 @@
+2026-12-27 | Image Window Modal | Added modal when clicking on the image window component. Added alt text, left/right navigation, and close and download buttons.
+
 2026-12-27 | Slug for portfolio | Created content config for portfolio projects. Added slug page with a temporary format
 
 2026-12-26 | Link component | Added link component to standardize links
