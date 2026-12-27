@@ -17,8 +17,11 @@ date_range: 36 hours (Hackathon)
 github: "https://devpost.com/software/hack-a-ton-829q1s"
 image_path: /images/projects/hackaton/
 images: 
-  - openneg-1
-  - openneg-2
+  - hackaton-1
+  - hackaton-2
+  - hackaton-3
+  - hackaton-4
+  - hackaton-5
 bulletpoints:
   - Created an interactive typing game under the guidance of the Roblox team 
       to teach adolescents the importance of strong passwords
