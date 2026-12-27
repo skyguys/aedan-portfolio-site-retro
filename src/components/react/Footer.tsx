@@ -4,6 +4,7 @@ import { easterEgg } from "@stores/featureStore";
 import cowsay from 'cowsay';
 import { useState } from "react";
 import { UnderConstruction } from "./UnderConstruction";
+import Link from "./Link";
 
 
 interface FooterProps {
@@ -27,13 +28,13 @@ export function Footer({ currentPath }: FooterProps) {
       <p className="text-yellow">
         Website made with React, TypeScript, and Tailwind. ASCII footer art 
         from{" "}
-          <a 
+          <Link
             className="text-red hover:text-green" 
             href="https://github.com/piuccio/cowsay"
-            target="_blank"
+            newTab={true}
           >
             cowsay
-          </a>.
+          </Link>.
         &copy;Aedan Magsombol {year}.</p>
       <div className="flex flex-col md:flex-row flex-wrap gap-2 md:gap-8">
         <Navlink normalizedPath={normalizedPath} link="/" text="/home" />

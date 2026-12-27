@@ -6,6 +6,7 @@ import ChangeLog from "@components/astro/ChangeLog.astro";
 
 import { loadAstroImages } from "@lib/mediaAssets";
 import Section from "@components/astro/Section.astro";
+import Link from "@components/react/Link";
 
 const aedanCarouselStrings = [
   "aedan-photo-3",
@@ -36,13 +37,13 @@ const aedanCarouselImages = await loadAstroImages(aedanCarouselStrings);
     </div>
     <div class="w-full md:w-3/5">
       <h2 class="text-2xl mb-2 text-yellow">ABOUT ME</h2>
-      <p class="mb-2">
+      <p>
         Hi, I'm Aedan! I'm a recent computer science graduate from UC Irvine
         based in the Los Angeles Metropolitan area. I currently work on the
         design, content, and implementation for the website of a local
         fabrication company.
       </p>
-      <p class="mb-2">
+      <p>
         I am looking for roles in a{" "}
         <span class="text-yellow">
           Frontend, Backend, Fullstack, or Automation
@@ -72,19 +73,19 @@ const aedanCarouselImages = await loadAstroImages(aedanCarouselStrings);
         border={true}
       >
         <h2 class="text-2xl mb-2 text-yellow">Website Design Language</h2>
-        <p class="mb-2">
+        <p>
           Lately, I've been finding myself reminiscing the old internet a bit.
           Memories of going onto noggin.com to play Flash games or looking up
           'Big Girls Don't Cry' by Fergie on Youtube. The aesthetic of plain
           HTML websites with Times New Roman and blue links everywhere.
         </p>
-        <p class="mb-2">
+        <p>
           In this reflection, I've become nostalgic for the old internet. Thus,
           I decided to revamp my website into one that is a homage that
           long-lost era with a modern tech-stack{" "}
           <span class="text-yellow">(React, Astro, Tailwind).</span>
         </p>
-        <p class="mb-2">
+        <p>
           Thus, this website came out of that yearning. Here are a few of my
           inspirations:
         </p>
@@ -92,13 +93,13 @@ const aedanCarouselImages = await loadAstroImages(aedanCarouselStrings);
           {websiteInspirations.map((site) => {
             return (
               <li class="ml-2">
-                <a
-                  class="text-red underline hover:text-green wrap-anywhere"
+                <Link
+                  className="wrap-anywhere"
                   href={site}
-                  target="_blank"
+                  newTab={true}
                 >
                   {site}
-                </a>
+                </Link>
               </li>
             );
           })}

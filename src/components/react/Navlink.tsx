@@ -1,3 +1,4 @@
+import Link from "./Link";
 
 interface NavlinkProps {
   link: string;
@@ -12,10 +13,13 @@ function getLinkClass(normalizedPath: string, path: string): string {
 
 export function Navlink({link, text, normalizedPath}: NavlinkProps) {
   return (
-    <a className={`${getLinkClass(normalizedPath, link)} hover:text-green hover: underline text-xl`} href={link}>
+    <Link 
+      className={`${getLinkClass(normalizedPath, link)} hover:underline text-xl`} 
+      href={link}
+    >
       <h3>
         {text}
       </h3>
-    </a>
+    </Link>
   )
 }
