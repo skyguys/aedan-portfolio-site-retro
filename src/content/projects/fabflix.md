@@ -14,8 +14,11 @@ description_long: >
 date_range: March 2026 - June 2026
 image_path: /images/projects/fabflix/
 images: 
-  - openneg-1
-  - openneg-2
+  - fabflix-1
+  - fabflix-2
+  - fabflix-3
+  - fabflix-4
+  - fabflix-5
 bulletpoints:
   - Developed a <strong>full stack</strong> film catalog site with 
       <strong>1000s</strong> of films, featuring 

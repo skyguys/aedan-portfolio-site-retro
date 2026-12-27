@@ -28,5 +28,70 @@
     "id": "openneg-2",
     "src": "/src/assets/openneg2.png",
     "alt": "test123"
+  },
+  {
+    "id": "fabflix-1",
+    "src": "/src/assets/fabflix1.png",
+    "alt": "test123"
+  },
+  {
+    "id": "fabflix-2",
+    "src": "/src/assets/fabflix2.png",
+    "alt": "test123"
+  },
+  {
+    "id": "fabflix-3",
+    "src": "/src/assets/fabflix3.png",
+    "alt": "test123"
+  },
+  {
+    "id": "fabflix-4",
+    "src": "/src/assets/fabflix4.png",
+    "alt": "test123"
+  },
+  {
+    "id": "fabflix-5",
+    "src": "/src/assets/fabflix5.png",
+    "alt": "test123"
+  },
+  {
+    "id": "hackaton-1",
+    "src": "/src/assets/hackaton1.png",
+    "alt": "test123"
+  },
+  {
+    "id": "hackaton-2",
+    "src": "/src/assets/hackaton2.png",
+    "alt": "test123"
+  },
+  {
+    "id": "hackaton-3",
+    "src": "/src/assets/hackaton3.png",
+    "alt": "test123"
+  },
+  {
+    "id": "hackaton-4",
+    "src": "/src/assets/hackaton4.jpg",
+    "alt": "test123"
+  },
+  {
+    "id": "hackaton-5",
+    "src": "/src/assets/hackaton5.jpg",
+    "alt": "test123"
+  },
+  {
+    "id": "petrsearch-1",
+    "src": "/src/assets/petrsearch1.png",
+    "alt": "test123"
+  },
+  {
+    "id": "petrsearch-2",
+    "src": "/src/assets/petrsearch2.png",
+    "alt": "test123"
+  },
+  {
+    "id": "petrsearch-3",
+    "src": "/src/assets/petrsearch3.png",
+    "alt": "test123"
   }
 ]

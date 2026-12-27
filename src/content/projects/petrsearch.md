@@ -13,8 +13,9 @@ description_long: >
 date_range: Sept 2024 - Present
 image_path: /images/projects/petrsearch/
 images: 
-  - openneg-1
-  - openneg-2
+  - petrsearch-1
+  - petrsearch-2
+  - petrsearch-3
 bulletpoints:
   - Built a scalable search engine indexing <strong>55,000 URLs</strong> 
       designed for corpus growth
