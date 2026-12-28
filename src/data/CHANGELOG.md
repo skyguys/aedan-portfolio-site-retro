@@ -1,3 +1,8 @@
+2026-12-27 | Merge branch 'main' into feat/photography | 
+2026-12-27 | Photography Gear | Added photography gear to photography page
+
+2026-12-27 | Photography | Flushed out photography page and main content for each slug page.
+
 2026-12-27 | Photography images | Added images for all photography-related content.
 
 2026-12-27 | ImageCollection | Revamped ImageWindow component to ImageCollection, containing the modal and two styles: gallery and single windows.

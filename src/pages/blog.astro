@@ -1,9 +1,14 @@
 ---
 import AsciiHeading from '@components/astro/AsciiHeading.astro';
+import Section from '@components/astro/Section.astro';
+import UnderConstruction from '@components/react/UnderConstruction';
 import Layout from '@layouts/Layout.astro';
 ---
 
 <Layout>
 	<!-- <Welcome /> -->
   <AsciiHeading heading="blog"/>
+  <Section margin={true}>
+    <UnderConstruction client:load></UnderConstruction>
+  </Section>
 </Layout>
