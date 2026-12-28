@@ -144,16 +144,18 @@ export default function ImageCollection({ images, type='single'}: ImageCollectio
           {images.map((image, index) => (
             currentImage === index && (
               <button
+                key={index}
                 className="cursor-pointer h-full w-full relative"
                 onClick={() => {setModalOpen(true)}}
               >
                 <SkeletonImage
-                  key={index}
-                  className="relative w-full h-full object-cover"
+                  className={`relative w-full h-full object-cover`}
                   src={image.src}
                   srcSet={image.srcSet.attribute}
                   alt={image.alt}
-                  loading="eager"
+                  width={image.attributes.width}
+                  height={image.attributes.height}
+                  loading="eager" 
                 />
               </button>
             )
@@ -221,6 +223,8 @@ export default function ImageCollection({ images, type='single'}: ImageCollectio
                     src={image.src}
                     srcSet={image.srcSet.attribute}
                     alt={image.alt}
+                    width={image.attributes.width}
+                    height={image.attributes.height}
                     loading="eager"
                   >
                   </SkeletonImage>

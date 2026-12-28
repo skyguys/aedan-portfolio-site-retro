@@ -50,7 +50,7 @@ export function Navbar({currentPath}: NavbarProps) {
           You are visitor number {visitorCount}!
         </h4>
       </div>   
-      <nav className="flex flex-row flex-wrap gap-4 md:gap-8">
+      <nav className="flex flex-row flex-wrap gap-x-4 gap-y-2 md:gap-8">
         <Navlink className="" normalizedPath={normalizedPath} link={getUrl("/")} text="/home" />
         <Navlink className="" normalizedPath={normalizedPath} link={getUrl("/portfolio")} text="/portfolio" />
         <Navlink className="" normalizedPath={normalizedPath} link={getUrl("/photography")} text="/photography" />

@@ -35,7 +35,7 @@ export function Footer({ currentPath }: FooterProps) {
           cowsay
         </Link>.
         &copy;Aedan Magsombol {year}.</p>
-      <div className="flex flex-row flex-wrap gap-2 md:gap-8">
+      <div className="flex flex-row flex-wrap gap-x-4 gap-y-2 md:gap-8">
         <Navlink className="" normalizedPath={normalizedPath} link={getUrl("/")} text="/home" />
         <Navlink className="" normalizedPath={normalizedPath} link={getUrl("/portfolio")} text="/portfolio" />
         <Navlink className="" normalizedPath={normalizedPath} link={getUrl("/photography")} text="/photography" />
