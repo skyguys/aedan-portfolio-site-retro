@@ -6,7 +6,7 @@ import Section from "./Section";
 
 export interface ImageCollectionProps {
   images: (GetImageResult & {alt: string, id: string})[];
-  type: 'single' | 'gallery'
+  type?: 'single' | 'gallery'
 }
 
 export default function ImageCollection({ images, type='single'}: ImageCollectionProps) {
@@ -135,7 +135,7 @@ export default function ImageCollection({ images, type='single'}: ImageCollectio
                 onClick={() => {setCurrentImage(index); console.log(currentImage); setModalOpen(true)}}
               >
                 <SkeletonImage
-                  className="object-cover relative w-full h-80"
+                  className="object-cover relative w-full h-50 md:h-55 lg:h-72"
                   src={image.src}
                   srcSet={image.srcSet.attribute}
                   alt={image.alt}
@@ -155,7 +155,7 @@ export default function ImageCollection({ images, type='single'}: ImageCollectio
   function imageModal(){
     return (
     <div className="fixed w-full h-full inset-0 z-100">
-      <div className="w-full h-full bg-dark-green/80 flex flex-col">
+      <div className="w-full h-full bg-dark-green/95 flex flex-col">
         <div className="flex w-full h-full items-center justify-center">
           {images.map((image, index) => (
             currentImage === index && (

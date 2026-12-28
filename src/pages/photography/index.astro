@@ -1,6 +1,10 @@
 ---
 import AsciiHeading from "@components/astro/AsciiHeading.astro";
-import Layout from '@layouts/Layout.astro';
+import Section from "@components/astro/Section.astro";
+import Link from "@components/react/Link";
+import SkeletonImage from "@components/react/SkeletonImage";
+import Layout from "@layouts/Layout.astro";
+import { loadAstroImages } from "@lib/mediaAssets";
 import { getCollection } from "astro:content";
 
 const photography = await getCollection("photography");
@@ -9,11 +13,40 @@ const visitor = 0;
 ---
 
 <Layout>
-	<!-- <Welcome /> -->
-  <AsciiHeading heading="photography"/>
-  {
-    photography.map((photo) => {
-      return (<p>{photo.data.title}</p>)
-    })
-  }
+  <!-- <Welcome /> -->
+  <AsciiHeading heading="photography">
+    <p>
+      When I entered college, I unfortunately entered the very expensive hobby
+      of film photography. Despite the expenses, I love taking photos and
+      telling stories of the world around me. Whenever I travel somewhere, I
+      always make sure to bring a film camera with me. Here's some snapshots
+      from places I've been to around the world (and special events as well)!
+    </p>
+  </AsciiHeading>
+  <div class="flex flex-wrap gap-4">
+    {photography.map(async (photo) => {
+      const thumbnail = await loadAstroImages([photo.data.images[0]]);
+
+      return (
+        <Link
+          className="flex-[1_0_40%] flex flex-col w-full max-h-100 group"
+          href={`/photography/${photo.id}`}
+        >
+          <Section className="group-hover:border-green" border={true} color="red" padding={true} margin={true}>
+            <h3 class="text-xl group-hover:text-green">{photo.data.title}</h3>
+          </Section>
+          <Section className="group-hover:border-green flex-1 w-full min-h-0" border={true} color="red">
+            <SkeletonImage
+              className="relative h-full w-full object-cover"
+              src={thumbnail[0].src}
+              srcSet={thumbnail[0].srcSet.attribute}
+              alt={thumbnail[0].alt}
+              width={thumbnail[0].attributes.width}
+              height={thumbnail[0].attributes.height}
+            />
+          </Section>
+        </Link>
+      );
+    })}
+  </div>
 </Layout>
