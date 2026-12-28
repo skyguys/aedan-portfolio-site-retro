@@ -31,15 +31,15 @@ const visitor = 0;
         <Link
           className="flex-[1_0_40%] flex flex-col w-full max-h-100 group"
           href={`/photography/${photo.id}`}
+          underline={false}
         >
           <Section
-            className="group-hover:border-green"
+            className="group-hover:border-green p-2"
             border={true}
             color="red"
-            padding={true}
             margin={true}
           >
-            <h3 class="text-xl group-hover:text-green">{photo.data.title}</h3>
+            <h4 class="text-lg group-hover:text-green">{photo.data.title}</h4>
           </Section>
           <Section
             className="group-hover:border-green flex-1 w-full min-h-0"

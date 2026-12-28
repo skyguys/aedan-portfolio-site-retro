@@ -16,26 +16,27 @@ async function getVisitorCount(): Promise<string>{
       body: JSON.stringify({ count: "123"})
     });
   const data = await visitorCountFromApi.json();
+
   return data["json"]["count"];
 }
 
 export function Navbar({currentPath}: NavbarProps) {
-  const [visitorCount, setVisitorCount] = useState("[...]");
+  const [visitorCount, setVisitorCount] = useState("...");
   const headerString = "aedanmagsombol.com aedanmagsombol.com ";
 
-  useEffect(() => {
+  // useEffect(() => {
     
-    // const data = await getVisitorCount();
-    const data = "123";
-    setVisitorCount(data);
-  }, []);
+  //   // const data = await getVisitorCount();
+  //   const data = "123";
+  //   setVisitorCount(data);
+  // }, []);
 
   const normalizedPath = currentPath.replace(/\/$/, "");
 
   return (
     <div>
-      <div className="md:h-12 w-full flex flex-col gap-4 md:flex-row justify-between ">
-        <div className="w-full h-8 md:w-2/3 relative overflow-hidden">
+      <div className="md:h-15 w-full flex flex-col md:gap-4 md:flex-row justify-between ">
+        <div className="w-full h-12 md:w-2/3 relative overflow-hidden">
           <h1 className="scroll-first text-green absolute whitespace-pre text-3xl font-bold italic">
             {headerString}
           </h1>

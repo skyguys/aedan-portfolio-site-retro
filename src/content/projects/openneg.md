@@ -18,12 +18,8 @@ images:
   - openneg-2
 bulletpoints:
   - Developed a Python application to convert film negatives into positive images
-  - Averaging <strong class="text-yellow">30% faster computation time</strong> than commonly-used 
-      paid software (Negative Lab Pro) in pilot testing, utilizing 
-      <strong class="text-yellow">multithreading</strong> for faster computation
-  - Utilized a <strong class="text-yellow">sliding window</strong> to load & unload images, 
-      improving memory consumption
-  - Implemented the <strong class="text-yellow">Qt Library</strong> with <strong class="text-yellow">OpenGL</strong> 
-      integration for the user interface
+  - Implemented <strong class="text-yellow">multithreading</strong> to decouple GUI operations from backend processing and to enable parallel algorithm execution
+  - Utilized a <strong class="text-yellow">sliding window</strong> to load & unload images from disk to improve and optimize memory consumption
+  - Implemented <strong class="text-yellow">vectorized</strong> image-processing pipelines using <strong class="text-yellow">NumPy and OpenCV</strong> for color inversion, normalization, and channel manipulation
 
 ---

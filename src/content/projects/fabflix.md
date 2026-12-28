@@ -20,15 +20,15 @@ images:
   - fabflix-4
   - fabflix-5
 bulletpoints:
-  - Developed a <strong>full stack</strong> film catalog site with 
-      <strong>1000s</strong> of films, featuring 
-      <strong>pagination</strong> and <strong>full-text search</strong>
-  - Utilized a custom <strong>ETL pipeline</strong> to ingest 
-      <strong>50,000+</strong> rows of badly-formatted XML in 
-      <strong>under 2 seconds</strong>
-  - <strong>A/B</strong> tested with <strong>JMeter</strong> to compare 
-      <strong>MySQL & MongoDB</strong>, choosing <strong>MySQL</strong> for 
+  - Developed a <strong class="text-yellow">full stack</strong> film catalog site with 
+      1000s of films, featuring 
+      <strong class="text-yellow">pagination</strong> and <strong class="text-yellow">full-text search</strong>
+  - Utilized a custom <strong class="text-yellow">ETL pipeline</strong> to ingest 
+      <strong class="text-yellow">50,000+</strong> rows of badly-formatted XML in 
+      <strong class="text-yellow">under 2 seconds</strong>
+  - <strong class="text-yellow">A/B</strong> tested with <strong class="text-yellow">JMeter</strong> to compare 
+      <strong class="text-yellow">MySQL & MongoDB</strong>, choosing MySQL for 
       faster throughput
-  - Managed <strong>SQL Injection</strong> attacks through the use of 
-      <strong>sanitization schemes (PreparedStatements)</strong>
+  - Managed <strong class="text-yellow">SQL Injection</strong> attacks through the use of 
+      sanitization schemes (PreparedStatements)
 ---

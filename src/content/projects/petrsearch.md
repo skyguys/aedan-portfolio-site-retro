@@ -17,13 +17,9 @@ images:
   - petrsearch-2
   - petrsearch-3
 bulletpoints:
-  - Built a scalable search engine indexing <strong>55,000 URLs</strong> 
-      designed for corpus growth
-  - Averaged <strong><100ms latency</strong> for multi-token queries and 
-      <strong><10ms latency</strong> for single tokens
-  - Implemented <strong>TF-IDF score & cosine similarity</strong> to 
-      efficiently rank and score webpages
-  - Efficiently handled memory usage to be less of the size of the 
-      corpus <strong>(~130MB)</strong>
+  - Built a scalable search engine indexing <strong class="text-yellow">55,000+</strong> URLS, supporting incremental corpus growth & efficient retrieval
+  - Optimized query execution, averaging <strong class="text-yellow"><100ms</strong> for multi-token queries and <strong class="text-yellow"><10ms</strong> for single tokens, outperforming a <strong class="text-yellow">300ms</strong> threshold
+  - Engineered a complex indexing system that merges multiple auxiliary indexes, reducing indexing overhead
+  - Optimized index storage and memory management to maintain a <strong class="text-yellow">130MB</strong> index footprint across 55,000+ pages
 
 ---

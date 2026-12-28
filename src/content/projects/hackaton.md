@@ -26,7 +26,7 @@ bulletpoints:
   - Created an interactive typing game under the guidance of the Roblox team 
       to teach adolescents the importance of strong passwords
   - Learned Luau on the fly to implement gameplay-defining features
-  - <strong>LA Hacks 2026 4th Place Winner (Roblox Civility Challenge)</strong>
+  - <strong class="text-yellow">LA Hacks 2026 4th Place Winner (Roblox Civility Challenge)</strong>
   - There's not much else to say, it's a roblox game! But we had a lot of fun
       learning Roblox Studio and Luau during the event.
 ---
