@@ -1,3 +1,17 @@
+2026-12-27 | Photography images | Added images for all photography-related content.
+
+2026-12-27 | ImageCollection | Revamped ImageWindow component to ImageCollection, containing the modal and two styles: gallery and single windows.
+
+2026-12-27 | Moved modal into file helpers.tsx | 
+2026-12-27 | Photoraphy slug page | Added proof of concept slug page for photography content
+
+2026-12-27 | Merge pull request #3 from skyguys/feat/portfolio | Added PDF version of resume
+2026-12-27 | Added PDF version of resume | 
+2026-12-27 | Removed changelog from taskfile | 
+2026-12-27 | Merge pull request #2 from skyguys/feat/portfolio | Project photos
+2026-12-27 | Project photos | Added additional photos from previous version of website
+
+2026-12-27 | Merge pull request #1 from skyguys/feat/portfolio | Feat/portfolio
 2026-12-27 | Portfolio | Ported over most content for the portfolio page from the old site
 
 2026-12-27 | Image Window Modal | Added modal when clicking on the image window component. Added alt text, left/right navigation, and close and download buttons.
