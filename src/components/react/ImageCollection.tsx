@@ -114,7 +114,7 @@ export default function ImageCollection({ images, type='single'}: ImageCollectio
             currentImage === index && (
               <button
                 className="cursor-pointer h-full w-full relative"
-                onClick={() => {setModalOpen(true), console.log("clicked")}}
+                onClick={() => {setModalOpen(true)}}
               >
                 <SkeletonImage
                   key={index}
@@ -144,7 +144,7 @@ export default function ImageCollection({ images, type='single'}: ImageCollectio
               <button
                 key={index}
                 className="w-full h-full  group-hover:cursor-pointer"
-                onClick={() => {setCurrentImage(index); console.log(currentImage); setModalOpen(true)}}
+                onClick={() => {setCurrentImage(index); setModalOpen(true)}}
               >
                 <SkeletonImage
                   className="object-cover relative w-full h-50 md:h-55 lg:h-72"

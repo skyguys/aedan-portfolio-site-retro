@@ -37,25 +37,25 @@ export function Navbar({currentPath}: NavbarProps) {
   return (
     <div>
       <div className="md:h-15 w-full flex flex-col md:gap-4 md:flex-row justify-between ">
-        <div className="w-full h-12 md:w-2/3 relative overflow-hidden">
-          <h1 className="scroll-first text-green absolute whitespace-pre text-3xl font-bold italic">
+        <a href={getUrl("/")} className="group w-full h-12 md:w-2/3 relative overflow-hidden">
+          <h1 className="group-hover:text-yellow scroll-first text-green absolute whitespace-pre text-3xl font-bold italic">
             {headerString}
           </h1>
-          <h1 className="scroll-second text-green absolute whitespace-pre text-3xl font-bold italic">
+          <h1 className="group-hover:text-yellow scroll-second text-green absolute whitespace-pre text-3xl font-bold italic">
             {headerString}
           </h1>
-        </div>
+        </a>
 
-        <h4 className="w-full md:w-1/3 text-green text-lg italic">
+        <h4 className="w-full md:w-1/3 mb-2 md:mb-0 text-green text-lg italic">
           You are visitor number {visitorCount}!
         </h4>
       </div>   
-      <nav className="flex flex-col md:flex-row md:gap-8">
-        <Navlink normalizedPath={normalizedPath} link={getUrl("/")} text="/home" />
-        <Navlink normalizedPath={normalizedPath} link={getUrl("/portfolio")} text="/portfolio" />
-        <Navlink normalizedPath={normalizedPath} link={getUrl("/photography")} text="/photography" />
-        <Navlink normalizedPath={normalizedPath} link={getUrl("/blog")} text="/blog" />
-        <Navlink normalizedPath={normalizedPath} link={getUrl("/contact")} text="/contact" />
+      <nav className="flex flex-row flex-wrap gap-4 md:gap-8">
+        <Navlink className="" normalizedPath={normalizedPath} link={getUrl("/")} text="/home" />
+        <Navlink className="" normalizedPath={normalizedPath} link={getUrl("/portfolio")} text="/portfolio" />
+        <Navlink className="" normalizedPath={normalizedPath} link={getUrl("/photography")} text="/photography" />
+        <Navlink className="" normalizedPath={normalizedPath} link={getUrl("/blog")} text="/blog" />
+        <Navlink className="" normalizedPath={normalizedPath} link={getUrl("/contact")} text="/contact" />
       </nav>
     </div>
   )

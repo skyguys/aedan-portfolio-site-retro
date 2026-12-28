@@ -9,8 +9,8 @@ description_long: >
   I originally created this project because I was frustrated with the lack of 
   free-to-use, open-source programs to invert film photos. Film photography 
   inversion isn't as simple as taking a photo and inverting the colors in
-  Photoshop- there's a naunced process in balancing color curves to get the
-  right information out. Tradtional programs cost quite a bit and required 
+  Photoshop- there's a nuanced process in balancing color curves to get the
+  right information out. Traditional programs cost quite a bit and required 
   Adobe products, which I do not have on Linux. Thus, I made my own version.
 date_range: Sept 2024 - Present
 images: 

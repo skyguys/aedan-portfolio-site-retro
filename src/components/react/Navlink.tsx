@@ -1,6 +1,7 @@
 import Link from "./Link";
 
 interface NavlinkProps {
+  className?: string;
   link: string;
   text: string;
   normalizedPath: string;
@@ -12,11 +13,7 @@ function getLinkClass(normalizedPath: string, path: string): string {
   let isActive = normalizedPath === path.replace(/\/$/, "");
   if (normalizedPathSplit.length > 1){
     // other pages (/ x / y / z)
-    // console.log(normalizedPath.split('/'), path.replace(/\/$/, ""))
-    // console.log('/' + normalizedPath.split('/')[normalizedPathSplit.length-1], import.meta.env.BASE_URL)
-    // console.log('/' + normalizedPath.split('/')[normalizedPathSplit.length-1] === import.meta.env.BASE_URL)
     // worst code ive ever written
-    console.log(normalizedPathSplit, path.replace(/\/$/, ""));
     for (let i = 1; i < normalizedPathSplit.length; i++){
       const page = normalizedPathSplit[i];
       if ('/' + page === path.replace(/\/$/, "")){
@@ -36,12 +33,12 @@ function getLinkClass(normalizedPath: string, path: string): string {
   return isActive ? 'text-yellow font-bold underline' : 'text-red';
 }
 
-export function Navlink({link, text, normalizedPath}: NavlinkProps) {
+export function Navlink({className="", link, text, normalizedPath}: NavlinkProps) {
   const depth = link.split('/').length
 
   return (
     <Link 
-      className={`${getLinkClass(normalizedPath, '/' + link.split('/')[depth-1])} hover:underline text-xl`} 
+      className={`${getLinkClass(normalizedPath, '/' + link.split('/')[depth-1])} hover:underline text-xl ${className}`} 
       href={link}
     >
       <h3>

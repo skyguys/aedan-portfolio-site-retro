@@ -35,12 +35,12 @@ export function Footer({ currentPath }: FooterProps) {
           cowsay
         </Link>.
         &copy;Aedan Magsombol {year}.</p>
-      <div className="flex flex-col md:flex-row flex-wrap gap-2 md:gap-8">
-        <Navlink normalizedPath={normalizedPath} link={getUrl("/")} text="/home" />
-        <Navlink normalizedPath={normalizedPath} link={getUrl("/portfolio")} text="/portfolio" />
-        <Navlink normalizedPath={normalizedPath} link={getUrl("/photography")} text="/photography" />
-        <Navlink normalizedPath={normalizedPath} link={getUrl("/blog")} text="/blog" />
-        <Navlink normalizedPath={normalizedPath} link={getUrl("/contact")} text="/contact" />
+      <div className="flex flex-row flex-wrap gap-2 md:gap-8">
+        <Navlink className="" normalizedPath={normalizedPath} link={getUrl("/")} text="/home" />
+        <Navlink className="" normalizedPath={normalizedPath} link={getUrl("/portfolio")} text="/portfolio" />
+        <Navlink className="" normalizedPath={normalizedPath} link={getUrl("/photography")} text="/photography" />
+        <Navlink className="" normalizedPath={normalizedPath} link={getUrl("/blog")} text="/blog" />
+        <Navlink className="" normalizedPath={normalizedPath} link={getUrl("/contact")} text="/contact" />
       </div>
       {/* 
         remove from document flow with w-0 
