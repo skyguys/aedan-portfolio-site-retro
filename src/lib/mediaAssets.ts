@@ -28,7 +28,7 @@ export async function loadAstroImages(imageKeys: string[]){
         `Image id ${imageKey} passed to ImageWindow component is invalid.`,
       );
     }
-    const optimizedImage = await getImage({src: image.data.src, format: image.data.src.format, widths: [400, 800, 1200]})
+    const optimizedImage = await getImage({src: image.data.src, format: image.data.src.format, widths: [400, 800, 1200, 1600]})
     // console.log(optimizedImage);
     return {...optimizedImage, alt: image.data.alt, id: image.data.id};
   }))

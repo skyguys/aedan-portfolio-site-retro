@@ -203,7 +203,7 @@ export default function ImageCollection({ images, type='single'}: ImageCollectio
       onTouchStart={(event) => handleTouchStart(event)} 
       onTouchMove={(event) => handleTouchMove(event)}
       onTouchEnd={() => handleTouchEnd()} 
-      className="fixed w-full h-full inset-0 z-100"
+      className="fixed w-full h-full inset-0 z-2000"
     >
       <div className="w-full h-full bg-dark-green/95 flex flex-col">
         <div className="flex w-full h-full items-center justify-center">
