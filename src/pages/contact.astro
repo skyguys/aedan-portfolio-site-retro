@@ -1,11 +1,135 @@
 ---
-import AsciiHeading from '@components/astro/AsciiHeading.astro';
-import Layout from '@layouts/Layout.astro';
+import AsciiHeading from "@components/astro/AsciiHeading.astro";
+import Section from "@components/astro/Section.astro";
+import Link from "@components/react/Link";
+import Layout from "@layouts/Layout.astro";
+// import Image from "astro/components/Image.astro";
+import { loadAstroImages } from "@lib/mediaAssets";
+import { getCollection } from "astro:content";
+
+const contact = await getCollection("contact");
 ---
 
 <Layout>
-	<!-- <Welcome /> -->
+  <!-- <Welcome /> -->
+  <!-- <script is:inline src="https://web3forms.com/client/script.js" async defer></script> -->
   <AsciiHeading heading="contact">
-    <p>Interested in my work? Want to connect? Want to ask me why my website looks like it's from 2004? Look no further!</p>
+    <p>
+      Interested in my work? Want to connect? Want to ask me why my website
+      looks like it's from 2004? Look no further!
+    </p>
   </AsciiHeading>
+  <Section className="flex flex-wrap gap-4" margin={true}>
+    {contact.map(async (c) => {
+      // const icon = await loadAstroImages([c.data.icon])
+      return (
+        <Link
+          className="flex-[1_0_100%] md:flex-[1_0_25%] group"
+          href={c.data.link}
+          newTab={true}
+          underline={true}
+        >
+          <Section
+            className="group-hover:text-green group-hover:border-green flex flex-row items-center justify-between"
+            border={true}
+            padding={true}
+            color="red"
+          >
+            <div
+              style={`mask: url('${c.data.icon}') no-repeat center / contain; -webkit-mask: url('${c.data.icon}') no-repeat center / contain;`}
+              class="h-10 w-10 bg-red group-hover:bg-green"
+              // src={c.data.icon}
+              // srcSet={icon[0].srcSet.attribute}
+              // alt={c.data.title}
+              // loading="lazy"
+            />
+            <span>{c.data.title}</span>
+          </Section>
+        </Link>
+      );
+    })}
+  </Section>
+  <Section margin={true} padding={true} border={true}>
+    <h2 class="text-2xl mb-2 text-yellow">Form Submission</h2>
+    <p>Please sent a form below if you're interested in contacting me!</p>
+
+    <!-- <form
+      class="form-content text-yellow"
+      action="https://api.web3forms.com/submit"
+      method="POST"
+      id="form"
+    > -->
+    <form class="form-content text-yellow flex flex-col gap-4" id="form">
+      <input
+        type="hidden"
+        name="access_key"
+        value="17859a2c-f534-417f-b0ab-00b553e1205f"
+      />
+      <div class="flex flex-col md:flex-row gap-4">
+        <div class="w-full md:w-1/2 flex flex-col h-15">
+          <label for="nameInput">Name</label>
+          <input
+            class="flex-1 border-2 border-yellow"
+            id="nameInput"
+            type="text"
+            name="name"
+            required
+          />
+        </div>
+        <div class="w-full md:w-1/2 flex flex-col">
+          <label for="emailInput">Email</label>
+          <input
+            id="emailInput"
+            class="flex-1 border-2 bordder-yellow"
+            type="email"
+            name="email"
+            required
+          />
+        </div>
+      </div>
+      <div class="flex flex-col h-50">
+        <label for="messageInput">Message</label>
+        <textarea
+          id="messageInput"
+          class="form-input flex-1 border-2"
+          name="message"
+          required
+        ></textarea>
+      </div>
+      <div class="h-captcha block md:hidden" data-captcha="true" data-theme="dark" data-size="compact"></div>
+      <div class="h-captcha hidden md:block" data-captcha="true" data-theme="dark" data-size="normal"></div>
+      <div class="flex items-stretch gap-4">
+        <button
+          class="border-red text-red hover:border-green hover:text-green border-2 p-2 hover:cursor-pointer text-left"
+          type="submit"
+        >
+          Submit
+        </button>
+        <div class="flex-1 border-yellow p-2 border-2" id="result"></div>
+      </div>
+    </form>
+    <script src="https://web3forms.com/client/script.js" async defer></script>
+    <script>
+      const form = document.getElementById("form") as HTMLFormElement;
+      const result = document.getElementById("result") as HTMLElement;
+
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        result.innerHTML = "Sending...";
+
+        const response = await fetch("https://api.web3forms.com/submit", {
+          method: "POST",
+          body: new FormData(form),
+        });
+
+        const data = await response.json();
+        if (data.success) {
+          result.innerHTML = "Submitted!";
+          form.reset();
+        } else {
+          result.innerHTML = data.message;
+        }
+      });
+    </script>
+  </Section>
 </Layout>
