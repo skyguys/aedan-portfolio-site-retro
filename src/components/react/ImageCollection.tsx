@@ -1,0 +1,199 @@
+
+import type { GetImageResult } from "astro";
+import { useEffect, useRef, useState } from "react";
+import SkeletonImage from "./SkeletonImage";
+import Section from "./Section";
+
+export interface ImageCollectionProps {
+  images: (GetImageResult & {alt: string, id: string})[];
+  type: 'single' | 'gallery'
+}
+
+export default function ImageCollection({ images, type='single'}: ImageCollectionProps) {
+
+  const [currentImage, setCurrentImage] = useState(0);
+  const [currentImageSrc, setCurrentImageSrc] = useState(images[0].id);
+  const [modalOpen, setModalOpen] = useState(false);
+
+  useEffect(() => {
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setModalOpen(false);
+      }
+    };
+
+    document.addEventListener('keydown', handleKeyDown);
+
+    // Clean up listener when the component unmounts
+    return () => {
+      document.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [modalOpen]);
+
+  function updateIndex(increment: boolean){
+    let index = currentImage;
+    if (increment){
+      index += 1;
+    } else{
+      index -= 1;
+    }
+
+    if (index === images.length){
+      index = 0;
+    } else if (index === -1){
+      index = images.length-1
+    }
+
+    setCurrentImage(index);
+    setCurrentImageSrc(images[index].id);
+  }
+
+  function modalControls(
+    {imageName = currentImageSrc, controls = true, download = false, close = false} = {})
+  {
+
+    return (
+      <div className="border-2 group-hover:border-yellow group-hover:text-yellow shrink-0 flex flex-row justify-between p-1 ">
+        <div>
+          <span className="truncate">{controls ? `${currentImage+1}/${images.length} : `: ""}{imageName}</span>
+        </div>
+        <div>
+          {controls && <>
+          <button
+            onClick={() => {updateIndex(false)}}
+          >
+            <span
+              className="cursor-pointer text-xl text-yellow text-right  hover:bg-green hover:text-dark-green">&lt;&lt;
+            </span>
+          </button> 
+          <button
+            onClick={() => {updateIndex(true)}}
+          >
+            <span className="cursor-pointer text-xl text-yellow  text-right  hover:bg-green hover:text-dark-green">&gt;&gt;</span>
+          </button> </>}
+          {download && <button
+            onClick={() => {
+              const link = document.createElement('a');
+              link.href = images[currentImage].src;
+              // Empty, not a filename: the browser takes the name from the URL, which
+              // is the hashed asset the lightbox is actually showing.
+              link.download = images[currentImage].id;
+              link.click();
+            }}  
+          >
+            <span className="cursor-pointer text-xl text-yellow text-right hover:bg-green hover:text-dark-green">\/</span>
+          </button>}
+          {close && <button
+            onClick={() => {setModalOpen(false)}}
+          >
+            <span className="ml-2 cursor-pointer text-xl text-yellow text-right hover:bg-green hover:text-dark-green">XX</span>
+          </button>}
+        </div>
+      </div>
+    )
+  }
+
+  function imageWindow(){
+    return (
+      <div className="h-full w-full flex flex-col min-h-0 group">
+        {modalControls()}
+        <div className="border-2 group-hover:border-yellow h-full w-full relative overflow-hidden">
+          {images.map((image, index) => (
+            currentImage === index && (
+              <button
+                className="cursor-pointer h-full w-full relative"
+                onClick={() => {setModalOpen(true), console.log("clicked")}}
+              >
+                <SkeletonImage
+                  key={index}
+                  className="relative w-full h-full object-cover"
+                  src={image.src}
+                  srcSet={image.srcSet.attribute}
+                  alt={image.alt}
+                  loading="eager"
+                />
+              </button>
+            )
+          ))}
+        </div>
+      </div>
+    )
+  }
+
+  function imageGallery(){
+    return (
+      <div className="flex flex-row flex-wrap gap-4">
+        {images.map((image, index) => {
+          return (
+          <div className="flex-[1_0_fit-content] group">
+            {modalControls({imageName: images[index].id, controls: false})}
+          
+            <div className="border-2 group-hover:border-yellow" >
+              <button
+                key={index}
+                className="w-full h-full  group-hover:cursor-pointer"
+                onClick={() => {setCurrentImage(index); console.log(currentImage); setModalOpen(true)}}
+              >
+                <SkeletonImage
+                  className="object-cover relative w-full h-80"
+                  src={image.src}
+                  srcSet={image.srcSet.attribute}
+                  alt={image.alt}
+                  width={image.attributes.width}
+                  height={image.attributes.height}
+                  loading="lazy"
+                />
+              </button>
+            </div>
+          </div>
+          )
+        })}
+      </div>
+    )
+  }
+
+  function imageModal(){
+    return (
+    <div className="fixed w-full h-full inset-0 z-100">
+      <div className="w-full h-full bg-dark-green/80 flex flex-col">
+        <div className="flex w-full h-full items-center justify-center">
+          {images.map((image, index) => (
+            currentImage === index && (
+
+              <div
+                key={index}
+                className="w-9/10 flex flex-col h-4/5"
+              >
+                {modalControls({close: true})}
+                <div
+                  className="border-2 border-green w-full flex-1 p-4"
+                >
+                  <SkeletonImage
+                    className="absolute inset-0 w-full h-full object-contain"
+                    src={image.src}
+                    srcSet={image.srcSet.attribute}
+                    alt={image.alt}
+                    loading="eager"
+                  >
+                  </SkeletonImage>
+                </div>
+                <div className="border-2 border-green p-4">
+                  <span>
+                    {image.alt}
+                  </span>
+                </div>
+              </div>
+            )
+          ))}
+        </div>
+      </div>
+    </div>
+    )
+  }
+
+  return (
+    <div className="h-full relative">
+    {type === 'single' && imageWindow()}
+    {type === 'gallery' && imageGallery()}
+    {modalOpen && imageModal()}
+  </div>)}

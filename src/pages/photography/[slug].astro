@@ -5,6 +5,7 @@ import SkeletonImage from "@components/react/SkeletonImage";
 import { getCollection } from "astro:content";
 import Section from "@components/astro/Section.astro";
 import AsciiHeading from "@components/astro/AsciiHeading.astro";
+import ImageCollection from "@components/react/ImageCollection";
 
 export async function getStaticPaths() {
   const photos = await getCollection("photography");
@@ -22,27 +23,15 @@ const images = await loadAstroImages(post.data.images);
 ---
 
 <BaseLayout title={post.data.title}>
-  <AsciiHeading heading={post.data.title}>
+  <AsciiHeading heading={post.data.title.toLowerCase()}>
     <p>{post.data.description}</p>
   </AsciiHeading>
   <Section margin={true} className="flex flex-row flex-wrap gap-4">
-  {images.map((image, index) => {
-    return (
-    <Section className=" flex-[1_0_fit-content] " border={true} padding={true} >
-    <SkeletonImage
-      key={index}
-      className="object-cover relative w-full h-80"
-      src={image.src}
-      srcSet={image.srcSet.attribute}
-      alt={image.alt}
-      width={image.attributes.width}
-      height={image.attributes.height}
-      loading="lazy"
+    <ImageCollection
+      images={images}
+      type="gallery"
       client:load
-    />
-      </Section>
-    )
-  })}
+    ></ImageCollection>
   </Section>
 
 </BaseLayout>
