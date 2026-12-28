@@ -93,5 +93,20 @@
     "id": "petrsearch-3",
     "src": "/src/assets/petrsearch3.png",
     "alt": "test123"
+  },
+  {
+    "id": "quebec-city-1",
+    "src": "/src/assets/045341010041.jpg",
+    "alt": "test123"
+  },
+  {
+    "id": "quebec-city-2",
+    "src": "/src/assets/045341010036edit.jpg",
+    "alt": "test123"
+  },
+  {
+    "id": "quebec-city-3",
+    "src": "/src/assets/045341010060.jpg",
+    "alt": "test123"
   }
 ]

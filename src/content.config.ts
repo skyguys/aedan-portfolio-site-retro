@@ -47,4 +47,13 @@ const tools = defineCollection({
   })
 })
 
-export const collections = { siteImages, projects, work, tools };
+const photography = defineCollection({
+  loader:  glob({ base: './src/content/photography', pattern: '**/*.{md,mdx}' }),
+  schema: z.object({
+    title: z.string(),
+    description: z.string().optional(),
+    images: z.array(z.string())
+  })
+})
+
+export const collections = { siteImages, projects, work, tools, photography };

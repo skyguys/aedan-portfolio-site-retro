@@ -2,7 +2,6 @@
 import type { GetImageResult } from "astro";
 import { useEffect, useRef, useState } from "react";
 import SkeletonImage from "./SkeletonImage";
-import Section from "@components/astro/Section.astro";
 
 export interface ImageWindowProps {
   images: (GetImageResult & {alt: string, id: string})[];

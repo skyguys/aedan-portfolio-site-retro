@@ -56,7 +56,7 @@ export default function SkeletonImage({children, className = "", ...rest}: Skele
     <div className="relative w-full h-full">
       <img
         className={`${className} z-10`}
-        onLoad={() => setLoad(true)}
+        onLoad={() => {setLoad(true); console.log("image loaded")}}
         {...rest}
       >
       </img>

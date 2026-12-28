@@ -1,0 +1,17 @@
+---
+title: Québec City, Canada
+description: >
+  In my final year of college, I wanted to go somewhere unique. I had a friend
+  living in Quebec invite me over for the week, and I've never really seen
+  the snow, so why not? It was a really fun trip, and was my first time abroad
+  alone.
+images:
+  - quebec-city-1
+  - quebec-city-2
+  - fabflix-1
+  - quebec-city-3
+  - quebec-city-3
+  - quebec-city-3
+  - quebec-city-3
+  - quebec-city-3
+---

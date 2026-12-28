@@ -1,6 +1,9 @@
 ---
 import AsciiHeading from "@components/astro/AsciiHeading.astro";
 import Layout from '@layouts/Layout.astro';
+import { getCollection } from "astro:content";
+
+const photography = await getCollection("photography");
 
 const visitor = 0;
 ---
@@ -8,4 +11,9 @@ const visitor = 0;
 <Layout>
 	<!-- <Welcome /> -->
   <AsciiHeading heading="photography"/>
+  {
+    photography.map((photo) => {
+      return (<p>{photo.data.title}</p>)
+    })
+  }
 </Layout>
