@@ -8,7 +8,7 @@ tasks:
       - cowsay "task dev"
       # - ./node_modules/.bin/git-cliff -o CHANGELOG.md
       # - npx git-cliff -o CHANGELOG.md
-      - task changelog
+      # - task changelog
       - npx astro sync
       - npm run dev
   build:
