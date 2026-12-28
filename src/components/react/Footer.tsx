@@ -1,9 +1,7 @@
 
 import { Navlink } from "@components/react/Navlink";
-import { easterEgg } from "@stores/featureStore";
 import cowsay from 'cowsay';
 import { useState } from "react";
-import { UnderConstruction } from "./UnderConstruction";
 import Link from "./Link";
 
 
@@ -26,15 +24,15 @@ export function Footer({ currentPath }: FooterProps) {
   return (
     <footer className="flex flex-col min-w-0 gap-2 md:gap-4 p-4 border-yellow border-dash border-2 overflow-hidden">
       <p className="text-yellow">
-        Website made with React, TypeScript, and Tailwind. ASCII footer art 
+        Website made with React, Astro, TypeScript, and Tailwind. ASCII footer art
         from{" "}
-          <Link
-            className="text-red hover:text-green" 
-            href="https://github.com/piuccio/cowsay"
-            newTab={true}
-          >
-            cowsay
-          </Link>.
+        <Link
+          className="text-red hover:text-green"
+          href="https://github.com/piuccio/cowsay"
+          newTab={true}
+        >
+          cowsay
+        </Link>.
         &copy;Aedan Magsombol {year}.</p>
       <div className="flex flex-col md:flex-row flex-wrap gap-2 md:gap-8">
         <Navlink normalizedPath={normalizedPath} link="/" text="/home" />

@@ -3,7 +3,6 @@ import "/src/styles/global.css";
 import { Navbar } from "@components/react/Navbar";
 import { Footer } from "@components/react/Footer";
 import EasterEgg from "@components/react/EasterEgg";
-import UnderConstruction from "@components/react/UnderConstruction";
 import Section from "@components/astro/Section.astro";
 
 const currentPath = Astro.url.pathname.toString();
@@ -36,10 +35,9 @@ const currentPath = Astro.url.pathname.toString();
            <Section margin={true}>
             <Footer currentPath={currentPath}/>
            </Section>
-          <Section margin={true}>
-            <UnderConstruction client:load></UnderConstruction>
-          </Section>
-          <EasterEgg client:load></EasterEgg>
+           <div class="flex justify-center">
+            <EasterEgg client:load></EasterEgg>
+           </div>
         </div>
       </div>
     </div>

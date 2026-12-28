@@ -5,7 +5,8 @@
   --color-green: #32ddbf; 
   --color-dark-green: #111212;
   /* --color-dark-green: #101111; */
-  --color-red: #dd3252;
+  /* --color-red: #dd3252; */
+  --color-red: #e63c5c;
   --color-yellow: #ddab32;
 
   /* Overrides default text-base (scales from 16px to 18px between 360px and 1440px screens) */
