@@ -5,4 +5,3 @@ export const easterEgg = persistentAtom('easter-egg', false, {
   encode: JSON.stringify,
   decode: JSON.parse,
 });
-

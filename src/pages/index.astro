@@ -7,6 +7,7 @@ import ChangeLog from "@components/astro/ChangeLog.astro";
 import { loadAstroImages } from "@lib/mediaAssets";
 import Section from "@components/astro/Section.astro";
 import Link from "@components/react/Link";
+import UnderConstruction from "@components/react/UnderConstruction";
 
 const aedanCarouselStrings = [
   "aedan-photo-3",
@@ -122,5 +123,15 @@ const aedanCarouselImages = await loadAstroImages(aedanCarouselStrings);
         <ChangeLog />
       </Section>
     </div>
+  </Section>
+  <Section
+    className=""
+    border={true}
+    padding={true}
+    margin={true}
+    color="green"
+  >
+    <h2 class="text-2xl mb-2 text-yellow">Recent Blog Posts</h2>
+    <UnderConstruction client:idle></UnderConstruction>
   </Section>
 </Layout>
