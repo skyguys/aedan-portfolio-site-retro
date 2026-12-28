@@ -1,6 +1,6 @@
 
 import type { GetImageResult } from "astro";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type TouchEvent } from "react";
 import SkeletonImage from "./SkeletonImage";
 import Section from "./Section";
 
@@ -16,6 +16,11 @@ export default function ImageCollection({ images, type='single'}: ImageCollectio
   const [modalOpen, setModalOpen] = useState(false);
   const left = useRef<HTMLButtonElement>(null);
   const right = useRef<HTMLButtonElement>(null);
+
+  const swipeThreshold = 80;
+  const [touchStart, setTouchStart] = useState<number | null>(null);
+  const [touchEnd, setTouchEnd] = useState<number | null>(null);
+
 
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
@@ -56,6 +61,27 @@ export default function ImageCollection({ images, type='single'}: ImageCollectio
 
     setCurrentImage(index);
     setCurrentImageSrc(images[index].id);
+  }
+
+  function handleTouchStart(event: TouchEvent<HTMLDivElement>){
+    setTouchStart(event.targetTouches[0].clientX);
+    setTouchEnd(null);
+  }
+
+  function handleTouchMove(event: TouchEvent<HTMLDivElement>){
+    setTouchEnd(event.targetTouches[0].clientX);
+  }
+
+  function handleTouchEnd(){
+    if (touchStart == null || touchEnd == null || Math.abs(touchEnd - touchStart) < swipeThreshold){
+      return;
+    } 
+
+    if (touchEnd - touchStart < 0 && left.current){
+      left.current.click();
+    } else if (right.current){
+      right.current.click();
+    }
   }
 
   function modalControls(
@@ -107,7 +133,12 @@ export default function ImageCollection({ images, type='single'}: ImageCollectio
 
   function imageWindow(){
     return (
-      <div className="h-full w-full flex flex-col min-h-0 group">
+      <div 
+        onTouchStart={(event) => handleTouchStart(event)} 
+        onTouchMove={(event) => handleTouchMove(event)}
+        onTouchEnd={() => handleTouchEnd()} 
+        className="h-full w-full flex flex-col min-h-0 group"
+      >
         {modalControls()}
         <div className="border-2 group-hover:border-yellow h-full w-full relative overflow-hidden">
           {images.map((image, index) => (
@@ -166,7 +197,12 @@ export default function ImageCollection({ images, type='single'}: ImageCollectio
 
   function imageModal(){
     return (
-    <div className="fixed w-full h-full inset-0 z-100">
+    <div 
+      onTouchStart={(event) => handleTouchStart(event)} 
+      onTouchMove={(event) => handleTouchMove(event)}
+      onTouchEnd={() => handleTouchEnd()} 
+      className="fixed w-full h-full inset-0 z-100"
+    >
       <div className="w-full h-full bg-dark-green/95 flex flex-col">
         <div className="flex w-full h-full items-center justify-center">
           {images.map((image, index) => (
