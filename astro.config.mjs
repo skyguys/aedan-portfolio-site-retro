@@ -6,8 +6,8 @@ import react from "@astrojs/react";
 
 // https://astro.build/config
 export default defineConfig({
-  // site: 'https://aedanmagsombol.com',
-  base: '/aedan-portfolio-site-retro',
+  site: 'https://aedanmagsombol.com',
+  base: '/',
 
   vite: {
     plugins: [tailwindcss()],
