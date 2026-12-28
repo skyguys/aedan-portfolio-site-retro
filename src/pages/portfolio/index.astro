@@ -1,103 +1,85 @@
 ---
-import AsciiHeading from '@components/astro/AsciiHeading.astro';
-import Section from '@components/astro/Section.astro';
-import WorkEducationSection from '@components/astro/WorkEducationSection.astro';
-import Link from '@components/react/Link';
-import Layout from '@layouts/Layout.astro';
-import { getCollection } from 'astro:content';
+import AsciiHeading from "@components/astro/AsciiHeading.astro";
+import Section from "@components/astro/Section.astro";
+import WorkEducationSection from "@components/astro/WorkEducationSection.astro";
+import Link from "@components/react/Link";
+import Layout from "@layouts/Layout.astro";
+import { getCollection } from "astro:content";
 
 const projects = await getCollection("projects");
 const workAll = await getCollection("work");
-const work = workAll.slice(0, workAll.length-1);
-const education = workAll.at(workAll.length-1);
+const work = workAll.slice(0, workAll.length - 1);
+const education = workAll.at(workAll.length - 1);
 const tools = await getCollection("tools");
-
 ---
 
 <Layout>
-	<!-- <Welcome /> -->
-  <AsciiHeading heading="portfolio"/>
-  <Section
-    border={true}
-    color="green"
-    margin={true}
-    padding={true}
-  >
+  <!-- <Welcome /> -->
+  <AsciiHeading heading="portfolio" />
+  <Section border={true} color="green" margin={true} padding={true}>
     <h2 class="text-yellow text-2xl mb-2">Projects</h2>
     <p>A collection of some of the work I have done over the years!</p>
     <div class="flex flex-row flex-wrap gap-4 min-w-0">
-      {
-        projects.map((project) => {
-          return (
-            <Link className="flex-[1_0_100%] sm:flex-[1_0_40%] md:flex-[1_0_30%] group" href={`/portfolio/${project.id}`} underline={false}>
-              <Section
-                className="hover:border-green h-full"
-                border={true}
-                padding={true}
-                color="red"
-              >
-                <p class="underline group-hover:text-green">{project.data.title}</p>
-                <p class=" group-hover:text-green ">{project.data.description}</p>
-              </Section>
-            </Link>
-          )
-        })
-      }
+      {projects.map((project) => {
+        return (
+          <Link
+            className="flex-[1_0_100%] sm:flex-[1_0_40%] md:flex-[1_0_30%] group"
+            href={`/portfolio/${project.id}`}
+            underline={false}
+          >
+            <Section
+              className="hover:border-green h-full"
+              border={true}
+              padding={true}
+              color="red"
+            >
+              <p class="underline group-hover:text-green">
+                {project.data.title}
+              </p>
+              <p class="group-hover:text-green">{project.data.description}</p>
+            </Section>
+          </Link>
+        );
+      })}
     </div>
   </Section>
-  <Section
-    border={true}
-    color="green"
-    margin={true}
-    padding={true}
-  >
+  <Section border={true} color="green" margin={true} padding={true}>
     <h2 class="text-yellow text-2xl">Work Experience</h2>
   </Section>
   <div class="flex gap-4">
-    <Section
-      className="w-1/2"
-      border={true}
-      padding={true}
-      margin={true}
-    >
-      <WorkEducationSection data={[work[0]]}></WorkEducationSection>
+    <Section className="w-1/2" border={true} padding={true} margin={true}>
+      <WorkEducationSection data={[work[0]]} />
     </Section>
-    <Section
-      className="w-1/2"
-      border={true}
-      padding={true}
-      margin={true}
-    >
-      <WorkEducationSection data={[work[1]]}></WorkEducationSection>
+    <Section className="w-1/2" border={true} padding={true} margin={true}>
+      <WorkEducationSection data={[work[1]]} />
     </Section>
   </div>
-  <Section
-    border={true}
-    color="green"
-    margin={true}
-    padding={true}
-  >
+  <Section border={true} color="green" margin={true} padding={true}>
     <h2 class="text-yellow text-2xl mb-2">Education</h2>
-    <WorkEducationSection data={[education]}></WorkEducationSection>
+    <WorkEducationSection data={[education]} />
   </Section>
-  <Section
-    border={true}
-    color="green"
-    margin={true}
-    padding={true}
-  >
+  <Section border={true} color="green" margin={true} padding={true}>
     <h2 class="text-yellow text-2xl mb-2">Tools</h2>
     <div class="grid grid-cols-6 gap-4">
-    {
-      tools.map((tool) => {
+      {tools.map((tool) => {
         return (
           <div class="flex flex-col gap-4 group hover:bg-green">
-            <em class={`${tool.data.class_name} text-4xl group-hover:text-dark-green`}></em>
+            <em
+              class={`${tool.data.class_name} text-4xl group-hover:text-dark-green`}
+            ></em>
             <span class="group-hover:text-dark-green">{tool.data.title}</span>
           </div>
-        )
-      })
-    }
+        );
+      })}
     </div>
+  </Section>
+  <Section margin={true} border={true} padding={true} color="yellow">
+    <Link
+      newTab={true}
+      underline={true}
+      href="https://drive.google.com/file/d/1oclOLG4M4khkQ_XZwZbMS0T_Gmjc6Dh3/view?usp=sharing"
+    >
+      <h2 class="text-2xl text-center">PDF Version (Condensed)</h2>
+    </Link>
   </Section>
 </Layout>
