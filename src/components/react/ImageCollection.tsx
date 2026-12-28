@@ -14,11 +14,21 @@ export default function ImageCollection({ images, type='single'}: ImageCollectio
   const [currentImage, setCurrentImage] = useState(0);
   const [currentImageSrc, setCurrentImageSrc] = useState(images[0].id);
   const [modalOpen, setModalOpen] = useState(false);
+  const left = useRef<HTMLButtonElement>(null);
+  const right = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
         setModalOpen(false);
+      }
+
+      // for some reason calling updateindex doesnt work
+      if (event.key === 'ArrowLeft' && modalOpen && left.current){
+        left.current.click();
+      }
+      if (event.key === 'ArrowRight' && modalOpen && right.current){
+        right.current.click()
       }
     };
 
@@ -60,6 +70,7 @@ export default function ImageCollection({ images, type='single'}: ImageCollectio
         <div>
           {controls && <>
           <button
+            ref={left}
             onClick={() => {updateIndex(false)}}
           >
             <span
@@ -67,6 +78,7 @@ export default function ImageCollection({ images, type='single'}: ImageCollectio
             </span>
           </button> 
           <button
+            ref={right}
             onClick={() => {updateIndex(true)}}
           >
             <span className="cursor-pointer text-xl text-yellow  text-right  hover:bg-green hover:text-dark-green">&gt;&gt;</span>
