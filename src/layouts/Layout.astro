@@ -2,6 +2,7 @@
 import "/src/styles/global.css";
 import { Navbar } from "@components/react/Navbar";
 import { Footer } from "@components/react/Footer";
+import { getUrl } from "@lib/urls";
 import EasterEgg from "@components/react/EasterEgg";
 import Section from "@components/astro/Section.astro";
 
@@ -18,12 +19,12 @@ const currentPath = Astro.url.pathname.toString();
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="shortcut icon" href="/favicon.ico" />
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="icon" type="image/png" href={getUrl("/favicon-96x96.png")} sizes="96x96" />
+    <link rel="icon" type="image/svg+xml" href={getUrl("/favicon.svg")} />
+    <link rel="shortcut icon" href={getUrl("/favicon.ico")} />
+    <link rel="apple-touch-icon" sizes="180x180" href={getUrl("/apple-touch-icon.png")} />
     <meta name="apple-mobile-web-app-title" content="aedanmagsombol.com" />
-    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="manifest" href={getUrl("/site.webmanifest")} />
 
     <link rel="stylesheet" type='text/css' href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css" />
     <meta name="generator" content={Astro.generator} />

@@ -5,6 +5,7 @@ import Link from "@components/react/Link";
 import SkeletonImage from "@components/react/SkeletonImage";
 import Layout from "@layouts/Layout.astro";
 import { loadAstroImages } from "@lib/mediaAssets";
+import { getUrl } from "@lib/urls";
 import { getCollection } from "astro:content";
 
 const photography = await getCollection("photography");
@@ -30,7 +31,7 @@ const visitor = 0;
       return (
         <Link
           className="flex-[1_0_40%] flex flex-col w-full max-h-100 group"
-          href={`/photography/${photo.id}`}
+          href={getUrl(`/photography/${photo.id}`)}
           underline={false}
         >
           <Section

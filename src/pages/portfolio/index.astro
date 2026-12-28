@@ -4,6 +4,7 @@ import Section from "@components/astro/Section.astro";
 import WorkEducationSection from "@components/astro/WorkEducationSection.astro";
 import Link from "@components/react/Link";
 import Layout from "@layouts/Layout.astro";
+import { getUrl } from "@lib/urls";
 import { getCollection } from "astro:content";
 
 const projects = await getCollection("projects");
@@ -26,7 +27,7 @@ const tools = await getCollection("tools");
         return (
           <Link
             className="flex-[1_0_100%] sm:flex-[1_0_40%] md:flex-[1_0_30%] group"
-            href={`/portfolio/${project.id}`}
+            href={getUrl(`/portfolio/${project.id}`)}
             underline={false}
           >
             <Section

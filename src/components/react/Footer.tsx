@@ -3,6 +3,7 @@ import { Navlink } from "@components/react/Navlink";
 import cowsay from 'cowsay';
 import { useState } from "react";
 import Link from "./Link";
+import { getUrl } from "@lib/urls";
 
 
 interface FooterProps {
@@ -35,11 +36,11 @@ export function Footer({ currentPath }: FooterProps) {
         </Link>.
         &copy;Aedan Magsombol {year}.</p>
       <div className="flex flex-col md:flex-row flex-wrap gap-2 md:gap-8">
-        <Navlink normalizedPath={normalizedPath} link="/" text="/home" />
-        <Navlink normalizedPath={normalizedPath} link="/portfolio" text="/portfolio" />
-        <Navlink normalizedPath={normalizedPath} link="/photography" text="/photography" />
-        <Navlink normalizedPath={normalizedPath} link="/blog" text="/blog" />
-        <Navlink normalizedPath={normalizedPath} link="/contact" text="/contact" />
+        <Navlink normalizedPath={normalizedPath} link={getUrl("/")} text="/home" />
+        <Navlink normalizedPath={normalizedPath} link={getUrl("/portfolio")} text="/portfolio" />
+        <Navlink normalizedPath={normalizedPath} link={getUrl("/photography")} text="/photography" />
+        <Navlink normalizedPath={normalizedPath} link={getUrl("/blog")} text="/blog" />
+        <Navlink normalizedPath={normalizedPath} link={getUrl("/contact")} text="/contact" />
       </div>
       {/* 
         remove from document flow with w-0 
