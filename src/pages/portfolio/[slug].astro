@@ -26,7 +26,7 @@ const carouselImages = await loadAstroImages(post.data.images);
     <AsciiHeading heading={post.data.title.toLowerCase()}>
       <div>
         <h2 class="text-yellow text-2xl">{post.data.title_additional_info}</h2>
-        <p>{post.data.description}</p>
+        <p class="text-green">{post.data.description}</p>
       </div>
     </AsciiHeading>
     <Section border={true} color="green" margin={true} padding={true}>
