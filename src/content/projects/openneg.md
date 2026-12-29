@@ -11,7 +11,8 @@ description_long: >
   inversion isn't as simple as taking a photo and inverting the colors in
   Photoshop- there's a nuanced process in balancing color curves to get the
   right information out. Traditional programs cost quite a bit and required 
-  Adobe products, which I do not have on Linux. Thus, I made my own version.
+  an Adobe Lightroom subscription. Embodying the "broke college student" 
+  mindset, I took up the challenge to make my own version.
 date_range: Sept 2024 - Present
 images: 
   - openneg-1
