@@ -21,4 +21,4 @@ tasks:
   changelog:
     dir: .
     cmds:
-      - git log --date=short --pretty=format:"%ad | %s | %b" > ./src/data/CHANGELOG.md
+      - git log --date=short --no-merges --pretty=format:"%ad | %s | %b" > ./src/data/CHANGELOG.md
