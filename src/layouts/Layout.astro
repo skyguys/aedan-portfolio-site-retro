@@ -6,6 +6,7 @@ import { getUrl } from "@lib/urls";
 import EasterEgg from "@components/react/EasterEgg";
 import Section from "@components/astro/Section.astro";
 import Header from "@components/react/Header";
+import { ClientRouter } from "astro:transitions";
 
 const currentPath = Astro.url.pathname.toString();
 
@@ -15,8 +16,19 @@ const currentPath = Astro.url.pathname.toString();
 ---
 
 <!doctype html>
-<html lang="en" class="scrollbar-gutter-stable " style="color: white; background-color: #0a0a05">
+<html
+  lang="en"
+  transition:animate="none"
+  class="scrollbar-gutter-stable"
+  style="color: white; background-color: #0a0a05"
+>
   <head>
+    <ClientRouter />
+    <title>Aedan Magsombol</title>
+    <meta
+      name="description"
+      content="Aedan's corner of the internet. Stay as as little or long as you'd like."
+    />
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link
@@ -40,28 +52,40 @@ const currentPath = Astro.url.pathname.toString();
       href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css"
     />
     <meta name="generator" content={Astro.generator} />
-    <meta
-      name="description"
-      content="Aedan's corner of the internet. Stay as as little or long as you'd like."
-    />
     <link rel="canonical" href="https://aedanmagsombol.com" />
     <meta name="robots" content="index, follow" />
-    <title>Aedan Magsombol</title>
+    
+    <meta property="og:site_name" content="Aedan Magsombol" />
     <meta property="og:title" content="Aedan Magsombol" />
+    <meta property="og:locale" content="en_US" />
     <meta
       property="og:description"
       content="Aedan's corner of the internet. Stay as as little or long as you'd like."
     />
-    <!-- <meta property="og:image" content="https://example.com"> -->
-    <!-- <meta property="og:url" content="https://example.com"> -->
+    <meta
+      property="og:image"
+      content={`https://aedanmagsombol.com${getUrl("/ogimage.jpg")}`}
+    />
+    <meta
+      property="og:image:secure_url"
+      content=`{https://aedanmagsombol.com${getUrl("/ogimage.jpg")}`
+    />
+    <meta property="og:url" content="https://aedanmagsombol.com" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="An ASCII dragon invites you to check out Aedan's website"
+    />
     <meta property="og:type" content="website" />
   </head>
   <body>
     <div class="w-full h-full flex justify-center scrollbar-track-dark-green scrollbar-thumb-green">
       <div class="max-w-[1920px] h-full flex min-w-0 justify-center bg-[linear-gradient(90deg,--alpha(var(--color-green)/0%)_20%,--alpha(var(--color-green)/10%)_40%,--alpha(var(--color-yellow)/10%)_60%,--alpha(var(--color-yellow)/0%)_80%)]">
         <div class="max-w-[960px] w-full min-h-screen px-4 py-8 bg-dark-green">
-          <Header client:idle/>
-          <Navbar currentPath={currentPath} client:idle/>
+          <Header client:idle />
+          <Navbar currentPath={currentPath} client:idle transition:persist />
           <Section className="w-full">
             <slot />
           </Section>
