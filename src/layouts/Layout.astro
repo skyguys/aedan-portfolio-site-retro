@@ -24,10 +24,10 @@ const currentPath = Astro.url.pathname.toString();
 >
   <head>
     <ClientRouter />
-    <title>Aedan Magsombol</title>
+    <title>Aedan Magsombol's Personal Website</title>
     <meta
       name="description"
-      content="Aedan's corner of the internet. Stay as as little or long as you'd like."
+      content="Aedan's corner of the internet. Stay as as little or long as you'd like. Swing by if you can!"
     />
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -60,7 +60,7 @@ const currentPath = Astro.url.pathname.toString();
     <meta property="og:locale" content="en_US" />
     <meta
       property="og:description"
-      content="Aedan's corner of the internet. Stay as as little or long as you'd like."
+      content="Aedan's corner of the internet. Stay as as little or long as you'd like. Swing by if you can!"
     />
     <meta
       property="og:image"
@@ -76,9 +76,16 @@ const currentPath = Astro.url.pathname.toString();
     <meta property="og:image:height" content="630" />
     <meta
       property="og:image:alt"
-      content="An ASCII dragon invites you to check out Aedan's website"
+      content="An ASCII dragon invites you to check out Aedan's website. Do you dare?"
     />
     <meta property="og:type" content="website" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Aedan Magsombol's Personal Website" />
+    <meta name="twitter:description" content="Aedan's corner of the internet. Stay as as little or long as you'd like. Swing by if you can!" />
+    <meta name="twitter:image"       content={`https://aedanmagsombol.com${getUrl("/ogimage.jpg")}`} />
+    <meta name="twitter:image:alt" content="An ASCII dragon invites you to check out Aedan's website. Do you dare?" />
+
   </head>
   <body>
     <div class="w-full h-full flex justify-center scrollbar-track-dark-green scrollbar-thumb-green">
