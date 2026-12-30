@@ -91,10 +91,10 @@ export default function ImageCollection({ images, type='single'}: ImageCollectio
     return (
       <div className="border-2 group-hover:border-yellow group-hover:text-yellow shrink-0 flex flex-row justify-between p-1 ">
         <div>
-          <span className="truncate">{controls ? `${currentImage+1}/${images.length} : `: ""}{imageName}</span>
+          <span className="truncate">{controls && images.length > 1 ? `${currentImage+1}/${images.length} : `: ""}{imageName}</span>
         </div>
         <div>
-          {controls && <>
+          {controls && images.length > 1 && <>
           <button
             ref={left}
             onClick={() => {updateIndex(false)}}

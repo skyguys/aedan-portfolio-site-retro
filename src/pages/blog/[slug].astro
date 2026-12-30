@@ -1,0 +1,49 @@
+---
+import AsciiHeading from "@components/astro/AsciiHeading.astro";
+import Heading from "@components/astro/Heading.astro";
+import Section from "@components/astro/Section.astro";
+import Link from "@components/react/Link";
+import MdxLink from "@components/react/MdxLink";
+import MdxImageCollection from "@components/astro/MdxImageCollection.astro";
+import Layout from "@layouts/Layout.astro";
+import { getCollection, render } from "astro:content";
+import MdxSkeletonImage from "@components/astro/MdxSkeletonImage.astro";
+
+
+
+export async function getStaticPaths() {
+  const blog = await getCollection("blog");
+
+  return blog.map((post) => ({
+    params: { slug: post.id },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+---
+
+<Layout>
+  <AsciiHeading heading={post.data.title_short ? post.data.title_short : post.data.title}>
+    {post.data.description}
+  </AsciiHeading>
+  <Section className="flow-root" border={true} padding={true} margin={true}>
+    <Heading>
+      {post.data.title}
+    </Heading>
+    <Content
+      components={{
+        h2: Heading,
+        a: MdxLink,
+        Images: MdxImageCollection,
+        Image: MdxSkeletonImage
+      }}
+    />
+  </Section>
+  <!-- <Section margin={true}>
+    <AsciiHeading heading={post.data.title}>
+      {post.data.description}
+    </AsciiHeading>
+  </Section> -->
+</Layout>

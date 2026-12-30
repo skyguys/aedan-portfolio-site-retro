@@ -618,5 +618,10 @@
     "id": "site-4",
     "src": "/src/assets/site-4.png",
     "alt": "Alt text WIP."
+  },
+  {
+    "id": "plastic-death-album-cover",
+    "src": "/src/assets/plastic-death.jpg",
+    "alt": "Album cover for the album 'plastic death' by glass beach"
   }
 ]
