@@ -54,7 +54,7 @@ const currentPath = Astro.url.pathname.toString();
     <meta name="generator" content={Astro.generator} />
     <link rel="canonical" href="https://aedanmagsombol.com" />
     <meta name="robots" content="index, follow" />
-    
+
     <meta property="og:site_name" content="Aedan Magsombol" />
     <meta property="og:title" content="Aedan Magsombol" />
     <meta property="og:locale" content="en_US" />
@@ -82,10 +82,18 @@ const currentPath = Astro.url.pathname.toString();
 
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Aedan Magsombol's Personal Website" />
-    <meta name="twitter:description" content="Aedan's corner of the internet. Stay as as little or long as you'd like. Swing by if you can!" />
-    <meta name="twitter:image"       content={`https://aedanmagsombol.com${getUrl("/ogimage.jpg")}`} />
-    <meta name="twitter:image:alt" content="An ASCII dragon invites you to check out Aedan's website. Do you dare?" />
-
+    <meta
+      name="twitter:description"
+      content="Aedan's corner of the internet. Stay as as little or long as you'd like. Swing by if you can!"
+    />
+    <meta
+      name="twitter:image"
+      content={`https://aedanmagsombol.com${getUrl("/ogimage.jpg")}`}
+    />
+    <meta
+      name="twitter:image:alt"
+      content="An ASCII dragon invites you to check out Aedan's website. Do you dare?"
+    />
   </head>
   <body>
     <div class="w-full h-full flex justify-center scrollbar-track-dark-green scrollbar-thumb-green">
