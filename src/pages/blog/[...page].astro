@@ -9,13 +9,20 @@ import UnderConstruction from "@components/react/UnderConstruction";
 import Layout from "@layouts/Layout.astro";
 import { loadAstroImages } from "@lib/mediaAssets";
 import { getUrl } from "@lib/urls";
+import type { GetStaticPaths } from "astro";
 import { getCollection } from "astro:content";
 
 // like java's
-const posts = (await getCollection("blog")).sort(
-  (a, b) => new Date(b.data.date).valueOf() - new Date(a.data.date).valueOf(),
-);
+export const getStaticPaths = (async ({ paginate }) => {
+  const posts = (await getCollection("blog")).sort(
+    (a, b) => new Date(b.data.date).valueOf() - new Date(a.data.date).valueOf(),
+  );
 
+  return paginate(posts, { pageSize: 10 });
+}) satisfies GetStaticPaths;
+
+const { page } = Astro.props;
+const pageNumbers = Array.from({ length: page.lastPage }, (_, i) => i + 1);
 ---
 
 <Layout>
@@ -25,21 +32,20 @@ const posts = (await getCollection("blog")).sort(
       Here's a loose collection of my thoughts, life updates, and album reviews.
     </p>
   </AsciiHeading>
-  <Section
-    border={false}
-    padding={false}
-  >
-    <UnderConstruction client:load />
-    {posts.map(async (p) => {
+  <Section border={false} padding={false}>
+    <h1>
+      Page {page.currentPage} of {page.lastPage}
+    </h1>
+    <!-- <UnderConstruction client:load /> -->
+    {page.data.map(async (p) => {
       const thumbnail = await loadAstroImages([p.data.thumbnail]);
       const englishDate = new Date(p.data.date).toLocaleDateString("en-US", {
-      year: "numeric",
-      month: "long",
-      day: "numeric",
-      timeZone: "UTC"
-    });
+        year: "numeric",
+        month: "long",
+        day: "numeric",
+        timeZone: "UTC",
+      });
       return (
-
         <Link
           className="group "
           href={`${getUrl("/blog/" + p.id)}`}
@@ -50,7 +56,7 @@ const posts = (await getCollection("blog")).sort(
             color="red"
             padding={false}
           >
-            <div class="w-1/2 p-4">
+            <div class="w-full md:w-1/2 p-4">
               <Heading className="group-hover:text-green" color="red">
                 {p.data.title}
               </Heading>
@@ -59,24 +65,40 @@ const posts = (await getCollection("blog")).sort(
               </Heading>
               <p class="group-hover:text-green">Written on {englishDate}</p>
             </div>
-            <div class="w-1/2 max-h-70">
+            <div class="w-full md:w-1/2 md:max-h-70">
               {/* <ImageCollection
                 images={[thumbnail[0]]}
               >
               </ImageCollection> */}
-            <SkeletonImage
-              className="relative border-l-2 border-red border-dashed group-hover:border-green h-full w-full object-cover"
-              src={thumbnail[0].src}
-              srcSet={thumbnail[0].srcSet.attribute}
-              alt={thumbnail[0].alt}
-              width={thumbnail[0].attributes.width}
-              height={thumbnail[0].attributes.height}
-            />
+              <SkeletonImage
+                className="relative border-t-2 md:border-l-2 border-red border-dashed group-hover:border-green h-full w-full object-cover"
+                src={thumbnail[0].src}
+                srcSet={thumbnail[0].srcSet.attribute}
+                alt={thumbnail[0].alt}
+                width={thumbnail[0].attributes.width}
+                height={thumbnail[0].attributes.height}
+              />
             </div>
-
           </Section>
         </Link>
       );
     })}
   </Section>
+  {pageNumbers.length > 1 && <Section border={false} padding={false}>
+    <nav class="flex flex-row gap-2 justify-center" aria-label="Pagination">
+      {page.url.prev && <Link href={page.url.prev}>Previous</Link>}
+
+      
+      {pageNumbers.map((num) => (
+        <Link
+          href={num === 1 ? "/blog" : `/blog/${num}`}
+          aria-current={num === page.currentPage ? "page" : undefined}
+        >
+          {num}
+        </Link>
+      ))}
+
+      {page.url.next && <Link href={page.url.next}>Next</Link>}
+    </nav>
+  </Section>}
 </Layout>

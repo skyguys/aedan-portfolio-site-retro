@@ -623,7 +623,7 @@
     "id": "plastic-death-album-cover",
     "src": "/src/assets/plastic-death.jpg",
     "alt": "Album cover for the album 'plastic death' by glass beach"
-  }, 
+  },
   {
     "id": "noggin-website",
     "src": "/src/assets/noggin.jpg",
@@ -646,7 +646,7 @@
   },
   {
     "id": "geocities-4",
-    "src": "/src/assets/geocities-4.png", 
+    "src": "/src/assets/geocities-4.png",
     "alt": "https://geocities.restorativland.org/Area51/Atlantis/2326/"
   },
   {
@@ -661,17 +661,22 @@
   },
   {
     "id": "neocities-3",
-    "src": "/src/assets/neocities-3.png", 
+    "src": "/src/assets/neocities-3.png",
     "alt": "https://combatbaby.neocities.org/"
   },
-    {
+  {
     "id": "old-site-1",
-    "src": "/src/assets/old-site-1.png", 
+    "src": "/src/assets/old-site-1.png",
     "alt": "Aedan's old contact page."
   },
-    {
+  {
     "id": "old-site-2",
-    "src": "/src/assets/old-site-2.png", 
+    "src": "/src/assets/old-site-2.png",
     "alt": "Aedan's old home page."
+  },
+  {
+    "id": "club-penguin",
+    "src": "/src/assets/club-penguin.jpg",
+    "alt": "Club penguin water dojo card game."
   }
 ]
