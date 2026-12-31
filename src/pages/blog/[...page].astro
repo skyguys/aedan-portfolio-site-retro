@@ -1,5 +1,6 @@
 ---
 import AsciiHeading from "@components/astro/AsciiHeading.astro";
+import BlogPost from "@components/astro/BlogPost.astro";
 import Heading from "@components/astro/Heading.astro";
 import Section from "@components/astro/Section.astro";
 import ImageCollection from "@components/react/ImageCollection";
@@ -38,50 +39,51 @@ const pageNumbers = Array.from({ length: page.lastPage }, (_, i) => i + 1);
     </h1>
     <!-- <UnderConstruction client:load /> -->
     {page.data.map(async (p) => {
-      const thumbnail = await loadAstroImages([p.data.thumbnail]);
-      const englishDate = new Date(p.data.date).toLocaleDateString("en-US", {
-        year: "numeric",
-        month: "long",
-        day: "numeric",
-        timeZone: "UTC",
-      });
-      return (
-        <Link
-          className="group "
-          href={`${getUrl("/blog/" + p.id)}`}
-          underline={false}
-        >
-          <Section
-            className="group-hover:border-green flex flex-col md:flex-row"
-            color="red"
-            padding={false}
-          >
-            <div class="w-full md:w-1/2 p-4">
-              <Heading className="group-hover:text-green" color="red">
-                {p.data.title}
-              </Heading>
-              <Heading level={3} className="group-hover:text-green" color="red">
-                {p.data.description}
-              </Heading>
-              <p class="group-hover:text-green">Written on {englishDate}</p>
-            </div>
-            <div class="w-full md:w-1/2 md:max-h-70">
-              {/* <ImageCollection
-                images={[thumbnail[0]]}
-              >
-              </ImageCollection> */}
-              <SkeletonImage
-                className="relative border-t-2 md:border-l-2 border-red border-dashed group-hover:border-green h-full w-full object-cover"
-                src={thumbnail[0].src}
-                srcSet={thumbnail[0].srcSet.attribute}
-                alt={thumbnail[0].alt}
-                width={thumbnail[0].attributes.width}
-                height={thumbnail[0].attributes.height}
-              />
-            </div>
-          </Section>
-        </Link>
-      );
+      return <BlogPost p={p}></BlogPost>
+      // const thumbnail = await loadAstroImages([p.data.thumbnail]);
+      // const englishDate = new Date(p.data.date).toLocaleDateString("en-US", {
+      //   year: "numeric",
+      //   month: "long",
+      //   day: "numeric",
+      //   timeZone: "UTC",
+      // });
+      // return (
+      //   <Link
+      //     className="group "
+      //     href={`${getUrl("/blog/" + p.id)}`}
+      //     underline={false}
+      //   >
+      //     <Section
+      //       className="group-hover:border-green flex flex-col md:flex-row"
+      //       color="red"
+      //       padding={false}
+      //     >
+      //       <div class="w-full md:w-1/2 p-4">
+      //         <Heading className="group-hover:text-green" color="red">
+      //           {p.data.title}
+      //         </Heading>
+      //         <Heading level={3} className="group-hover:text-green" color="red">
+      //           {p.data.description}
+      //         </Heading>
+      //         <p class="group-hover:text-green">Written on {englishDate}</p>
+      //       </div>
+      //       <div class="w-full md:w-1/2 md:max-h-70">
+      //         {/* <ImageCollection
+      //           images={[thumbnail[0]]}
+      //         >
+      //         </ImageCollection> */}
+      //         <SkeletonImage
+      //           className="relative border-t-2 md:border-l-2 border-red border-dashed group-hover:border-green h-full w-full object-cover"
+      //           src={thumbnail[0].src}
+      //           srcSet={thumbnail[0].srcSet.attribute}
+      //           alt={thumbnail[0].alt}
+      //           width={thumbnail[0].attributes.width}
+      //           height={thumbnail[0].attributes.height}
+      //         />
+      //       </div>
+      //     </Section>
+      //   </Link>
+      // );
     })}
   </Section>
   {pageNumbers.length > 1 && <Section border={false} padding={false}>

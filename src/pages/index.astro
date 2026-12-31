@@ -8,6 +8,8 @@ import { loadAstroImages } from "@lib/mediaAssets";
 import Section from "@components/astro/Section.astro";
 import Link from "@components/react/Link";
 import UnderConstruction from "@components/react/UnderConstruction";
+import { getCollection } from "astro:content";
+import BlogPost from "@components/astro/BlogPost.astro";
 
 const aedanCarouselStrings = [
   "aedan-photo-3",
@@ -21,6 +23,11 @@ const websiteInspirations = [
   "https://xkcd.com/",
 ];
 const aedanCarouselImages = await loadAstroImages(aedanCarouselStrings);
+
+const posts = (await getCollection("blog")).sort(
+  (a, b) => new Date(b.data.date).valueOf() - new Date(a.data.date).valueOf(),
+);
+const filteredPosts = posts.slice(0, 3);
 ---
 
 <Layout>
@@ -75,7 +82,7 @@ const aedanCarouselImages = await loadAstroImages(aedanCarouselStrings);
         <p>
           Lately, I've been finding myself reminiscing the old internet a bit.
           Memories of going onto noggin.com to play Flash games or looking up
-          'Big Girls Don't Cry' by Fergie on Youtube. The aesthetic of plain
+          'Big Girls Don't Cry' by Fergie on Youtube. The "aesthetic" of plain
           HTML websites with Times New Roman and blue links everywhere.
         </p>
         <p>
@@ -117,9 +124,14 @@ const aedanCarouselImages = await loadAstroImages(aedanCarouselStrings);
     </div>
   </Section>
   <Section
-    className=""
+    className="max-h-100 md:max-h-none overflow-y-auto"
   >
     <h2 class="text-2xl mb-2 text-yellow">Recent Blog Posts</h2>
-    <UnderConstruction client:idle />
+    <!-- <UnderConstruction client:idle /> -->
+     {
+      filteredPosts.map((p) => {
+        return <BlogPost p={p} compact={true}></BlogPost>
+      })
+     }
   </Section>
 </Layout>

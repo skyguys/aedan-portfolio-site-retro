@@ -15,7 +15,7 @@ const title = await figlet.text(heading, {font: "Small Slant"});
   margin={false}
   color="green"
 >
-  <span class="whitespace-pre hidden lg:block text-sm text-yellow font-bold">{title}</span>
+  <span aria-label={title} class="whitespace-pre hidden lg:block text-sm text-yellow font-bold">{title}</span>
   <span class="block lg:hidden text-3xl text-yellow font-bold wrap-anywhere">{heading}</span>
   <slot />
 </Section>

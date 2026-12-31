@@ -1,0 +1,51 @@
+---
+import Link from "@components/react/Link";
+import Section from "@components/astro/Section.astro";
+import { getUrl } from "@lib/urls";
+import { loadAstroImages } from "@lib/mediaAssets";
+import Heading from "@components/astro/Heading.astro";
+import SkeletonImage from "@components/react/SkeletonImage";
+
+const { p, compact=false } = Astro.props;
+
+const thumbnail = await loadAstroImages([p.data.thumbnail]);
+const englishDate = new Date(p.data.date).toLocaleDateString("en-US", {
+  year: "numeric",
+  month: "long",
+  day: "numeric",
+  timeZone: "UTC",
+});
+
+---
+
+<Link className="group " href={`${getUrl("/blog/" + p.id)}`} underline={false}>
+  <Section
+    className="group-hover:border-green flex flex-col md:flex-row justify-between"
+    color="red"
+    padding={false}
+  >
+    <div class={`w-full ${compact ? "md:w-4/5" : "md:w-2/3"} p-4`}>
+      <Heading level={3} className="group-hover:text-green line-clamp-2 md:whitespace-normal" color="red">
+        {p.data.title}
+      </Heading>
+      {!compact && <Heading level={4} className="group-hover:text-green" color="red">
+        {p.data.description}
+      </Heading>}
+      <p class="group-hover:text-green">Written on {englishDate}</p>
+    </div>
+    <div class={`${!compact ? "w-full md:w-1/3 h-60" : "hidden md:block md:w-1/5 md:h-40"} `}>
+      {/* <ImageCollection
+                images={[thumbnail[0]]}
+              >
+              </ImageCollection> */}
+      <SkeletonImage
+        className="relative border-t-2 md:border-l-2 border-red border-dashed group-hover:border-green h-full w-full object-cover"
+        src={thumbnail[0].src}
+        srcSet={thumbnail[0].srcSet.attribute}
+        alt={thumbnail[0].alt}
+        width={thumbnail[0].attributes.width}
+        height={thumbnail[0].attributes.height}
+      />
+    </div>
+  </Section>
+</Link>

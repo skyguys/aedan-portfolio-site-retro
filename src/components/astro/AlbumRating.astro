@@ -33,6 +33,6 @@ const ascii = await figlet.text(score, {font: "Small Slant"});
   </Section>
   <Section className="w-full md:w-auto flex-col">
     <Heading>Score:</Heading>
-    <span class="whitespace-pre text-3xl text-yellow font-bold">{ascii}</span>
+    <span aria-label={score} class="whitespace-pre text-3xl text-yellow font-bold">{ascii}</span>
   </Section>
 </div>
