@@ -20,7 +20,7 @@ const images = await loadAstroImages(post.data.images);
 // console.log(images);
 ---
 
-<BaseLayout title={post.data.title}>
+<BaseLayout title={post.data.title} description={post.data.description}>
   <AsciiHeading heading={post.data.title.toLowerCase()}>
     <p>{post.data.description}</p>
   </AsciiHeading>

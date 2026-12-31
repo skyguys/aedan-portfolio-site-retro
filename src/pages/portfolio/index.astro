@@ -12,14 +12,14 @@ const workAll = await getCollection("work");
 const work = workAll.slice(0, workAll.length - 1);
 const education = workAll.at(workAll.length - 1);
 const tools = await getCollection("tools");
+const description = "Listed below is my work experience, projects, as well as a PDF copy of my resume.";
 ---
 
-<Layout>
+<Layout title="Portfolio & Experience" description={description}>
   <!-- <Welcome /> -->
-  <AsciiHeading heading="portfolio">
+  <AsciiHeading heading="portfolio & experience">
     <p>
-      Listed below is my work experience, projects, as well as a PDF copy of my
-      resume.
+      {description}
     </p>
   </AsciiHeading>
   <Section>

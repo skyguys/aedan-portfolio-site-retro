@@ -9,15 +9,15 @@ import { getUrl } from "@lib/urls";
 import { getCollection } from "astro:content";
 
 const contact = await getCollection("contact");
+const description = "Interested in my work? Want to connect? Want to ask me why my website looks like it's from 2004? Look no further!";
 ---
 
-<Layout>
+<Layout title="Contact" description={description}>
   <!-- <Welcome /> -->
   <!-- <script is:inline src="https://web3forms.com/client/script.js" async defer></script> -->
   <AsciiHeading heading="contact">
     <p>
-      Interested in my work? Want to connect? Want to ask me why my website
-      looks like it's from 2004? Look no further!
+      {description}
     </p>
   </AsciiHeading>
   <Section className="flex flex-wrap gap-4" border={false} padding={false}>

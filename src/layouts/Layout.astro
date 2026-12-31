@@ -10,7 +10,7 @@ import { ClientRouter } from "astro:transitions";
 import Background from "@components/react/Background";
 
 const currentPath = Astro.url.pathname.toString();
-
+const { title = "", description = "" } = Astro.props;
 ---
 
 <!doctype html>
@@ -22,10 +22,14 @@ const currentPath = Astro.url.pathname.toString();
 >
   <head>
     <ClientRouter />
-    <title>Aedan Magsombol's Personal Website</title>
+    <title>{title !== "" ? title + " | Aedan Magsombol" : "Aedan Magsombol - CS Graduate"}</title>
     <meta
       name="description"
-      content="Aedan's corner of the internet. Stay as as little or long as you'd like. Swing by if you can!"
+      content={
+        description !== ""
+          ? description
+          : "Aedan's corner of the internet. Stay as as little or long as you'd like. Swing by if you can!"
+      }
     />
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -54,11 +58,18 @@ const currentPath = Astro.url.pathname.toString();
     <meta name="robots" content="index, follow" />
 
     <meta property="og:site_name" content="Aedan Magsombol" />
-    <meta property="og:title" content="Aedan Magsombol" />
+    <meta
+      property="og:title"
+      content={title !== "" ? title : "Aedan Magsombol - CS Graduate"}
+    />
     <meta property="og:locale" content="en_US" />
     <meta
       property="og:description"
-      content="Aedan's corner of the internet. Stay as as little or long as you'd like. Swing by if you can!"
+      content={
+        description
+          ? description
+          : "Aedan's corner of the internet. Stay as as little or long as you'd like. Swing by if you can!"
+      }
     />
     <meta
       property="og:image"
@@ -79,10 +90,17 @@ const currentPath = Astro.url.pathname.toString();
     <meta property="og:type" content="website" />
 
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Aedan Magsombol's Personal Website" />
+    <meta
+      name="twitter:title"
+      content={title !== "" ? title : "Aedan Magsombol - CS Graduate"}
+    />
     <meta
       name="twitter:description"
-      content="Aedan's corner of the internet. Stay as as little or long as you'd like. Swing by if you can!"
+      content={
+        description
+          ? description
+          : "Aedan's corner of the internet. Stay as as little or long as you'd like. Swing by if you can!"
+      }
     />
     <meta
       name="twitter:image"
@@ -95,16 +113,23 @@ const currentPath = Astro.url.pathname.toString();
   </head>
   <body>
     <!-- <ReactLayout currentPath={currentPath} client:load> -->
-    <div class={`w-full h-full relative flex justify-center scrollbar-track-dark-green scrollbar-thumb-green `}>
+    <div
+      class={`w-full h-full relative flex justify-center scrollbar-track-dark-green scrollbar-thumb-green `}
+    >
       <!-- <div class="absolute z-0 bg-[url('/carpet.jpg')] bg-repeat w-full h-full">
         test
       </div> -->
-      <Background client:idle transition:persist></Background>
+      <Background client:idle transition:persist />
       <div class="max-w-[1920px] h-full z-1 flex min-w-0 justify-center bg-[linear-gradient(90deg,--alpha(var(--color-green)/0%)_20%,--alpha(var(--color-green)/10%)_40%,--alpha(var(--color-yellow)/10%)_60%,--alpha(var(--color-yellow)/0%)_80%)]">
         <div class="max-w-[960px] w-full min-h-screen px-4 py-8 bg-dark-green">
-          <Header client:idle/>
+          <Header client:idle />
           <Navbar currentPath={currentPath} client:load transition:persist />
-          <Section margin={false} padding={false} border={false} className="w-full">
+          <Section
+            margin={false}
+            padding={false}
+            border={false}
+            className="w-full"
+          >
             <slot />
           </Section>
           {/* <!-- Cannot have client:load because of cowsay --> */}

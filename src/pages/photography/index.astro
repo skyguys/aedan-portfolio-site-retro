@@ -26,18 +26,14 @@ const digital = [
   "Sony DCR-TRV140 Digital 8 Camcorder",
 ];
 
-const visitor = 0;
+const description = "When I entered college, I unfortunately entered the very expensive hobby of film photography. Despite the expenses, I love taking photos and telling stories of the world around me. Whenever I travel somewhere, I always make sure to bring a film camera with me. Here's some snapshots from places I've been to around the world (and special events as well)!";
 ---
 
-<Layout>
+<Layout title="Photography" description={description}>
   <!-- <Welcome /> -->
   <AsciiHeading heading="photography">
     <p>
-      When I entered college, I unfortunately entered the very expensive hobby
-      of film photography. Despite the expenses, I love taking photos and
-      telling stories of the world around me. Whenever I travel somewhere, I
-      always make sure to bring a film camera with me. Here's some snapshots
-      from places I've been to around the world (and special events as well)!
+      {description}
     </p>
   </AsciiHeading>
   <div class="flex flex-wrap gap-x-4">

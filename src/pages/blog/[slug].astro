@@ -10,7 +10,6 @@ import { getCollection, render } from "astro:content";
 import YoutubeLink from "@components/mdx/YouTubeLink";
 import AlbumRating from "@components/astro/AlbumRating.astro";
 
-
 export async function getStaticPaths() {
   const blog = await getCollection("blog");
 
@@ -27,19 +26,27 @@ const englishDate = new Date(post.data.date).toLocaleDateString("en-US", {
   year: "numeric",
   month: "long",
   day: "numeric",
-  timeZone: "UTC"
+  timeZone: "UTC",
 });
 ---
 
-<Layout>
-  <AsciiHeading heading={post.data.title_short ? post.data.title_short.toLowerCase() : post.data.title.toLowerCase()}>
-    <div>
-    <Heading margin={false} level={3}>{post.data.description}</Heading>
-    <p>Written on with love on {englishDate}</p>
-    </div>
-
-  </AsciiHeading>
-  <!-- <Section className="flow-root prose-em:italic prose-em:text-yellow" border={true} padding={true} margin={true}> -->
+<Layout title={post.data.title} description={post.data.description}>
+  <article>
+    <AsciiHeading
+      heading={
+        post.data.title_short
+          ? post.data.title_short.toLowerCase()
+          : post.data.title.toLowerCase()
+      }
+    >
+      <div>
+        <Heading margin={false} level={3}>
+          {post.data.description}
+        </Heading>
+        <p>Written on with love on {englishDate}</p>
+      </div>
+    </AsciiHeading>
+    <!-- <Section className="flow-root prose-em:italic prose-em:text-yellow" border={true} padding={true} margin={true}> -->
     <Content
       components={{
         h2: Heading,
@@ -49,13 +56,14 @@ const englishDate = new Date(post.data.date).toLocaleDateString("en-US", {
         Images: MdxImageCollection,
         Float: FloatContainer,
         AlbumRating: AlbumRating,
-        Section: Section
+        Section: Section,
       }}
     />
-  <!-- </Section> -->
-  <!-- <Section margin={true}>
+    <!-- </Section> -->
+    <!-- <Section margin={true}>
     <AsciiHeading heading={post.data.title}>
       {post.data.description}
     </AsciiHeading>
   </Section> -->
+  </article>
 </Layout>

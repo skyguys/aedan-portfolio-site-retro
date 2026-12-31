@@ -21,54 +21,46 @@ const bulletpoints: string[] = post.data.bulletpoints;
 const carouselImages = await loadAstroImages(post.data.images);
 ---
 
-<BaseLayout title={post.data.title}>
-  <article>
-    <AsciiHeading heading={post.data.title.toLowerCase()}>
-      <div>
-        <h2 class="text-yellow text-2xl">{post.data.title_additional_info}</h2>
-        <p class="text-green">{post.data.description}</p>
-      </div>
-    </AsciiHeading>
-    <Section
-      className="flex flex-col gap-2 "
-    >
-      <div class="flex flex-col md:flex-row gap-2 md:gap-0">
-        <div class="w-full md:w-3/4">
-          <h2 class="text-yellow text-2xl">{post.data.tools}</h2>
-          {post.data.github && (
-            <Link newTab={true} underline={true} href={post.data.github}>
-              <h3 class="text-xl wrap-anywhere">{post.data.github}</h3>
-            </Link>
-          )}
-        </div>
-        <p class="w-full md:w-1/4 md:text-right text-red">
-          {post.data.date_range}
-        </p>
-      </div>
-
-      <p>{post.data.description_long}</p>
-    </Section>
-    <div class="flex flex-col lg:flex-row md:gap-4">
-      <Section
-        className="w-full lg:w-2/5"
-      >
-        <ul>
-          {bulletpoints.map((bullet) => {
-            return (
-              <li class="ml-2">
-                <p class="before:content-['-_']" set:html={bullet} />
-              </li>
-            );
-          })}
-        </ul>
-      </Section>
-      <Section
-        className="w-full lg:w-3/5"
-      >
-        <ImageCollection images={carouselImages} client:load />
-      </Section>
+<BaseLayout title={post.data.title} description={post.data.description}>
+  <AsciiHeading heading={post.data.title.toLowerCase()}>
+    <div>
+      <h2 class="text-yellow text-2xl">{post.data.title_additional_info}</h2>
+      <p class="text-green">{post.data.description}</p>
     </div>
-  </article>
+  </AsciiHeading>
+  <Section className="flex flex-col gap-2 ">
+    <div class="flex flex-col md:flex-row gap-2 md:gap-0">
+      <div class="w-full md:w-3/4">
+        <h2 class="text-yellow text-2xl">{post.data.tools}</h2>
+        {post.data.github && (
+          <Link newTab={true} underline={true} href={post.data.github}>
+            <h3 class="text-xl wrap-anywhere">{post.data.github}</h3>
+          </Link>
+        )}
+      </div>
+      <p class="w-full md:w-1/4 md:text-right text-red">
+        {post.data.date_range}
+      </p>
+    </div>
+
+    <p>{post.data.description_long}</p>
+  </Section>
+  <div class="flex flex-col lg:flex-row md:gap-4">
+    <Section className="w-full lg:w-2/5">
+      <ul>
+        {bulletpoints.map((bullet) => {
+          return (
+            <li class="ml-2">
+              <p class="before:content-['-_']" set:html={bullet} />
+            </li>
+          );
+        })}
+      </ul>
+    </Section>
+    <Section className="w-full lg:w-3/5">
+      <ImageCollection images={carouselImages} client:load />
+    </Section>
+  </div>
 </BaseLayout>
 
 <!-- <Section border={true} color="green" margin={true} padding={true}>
