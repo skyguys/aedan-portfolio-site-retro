@@ -23,11 +23,21 @@ export async function getStaticPaths() {
 const { post } = Astro.props;
 const { Content } = await render(post);
 
+const englishDate = new Date(post.data.date).toLocaleDateString("en-US", {
+  year: "numeric",
+  month: "long",
+  day: "numeric",
+  timeZone: "UTC"
+});
 ---
 
 <Layout>
-  <AsciiHeading heading={post.data.title_short ? post.data.title_short : post.data.title}>
-    {post.data.description}
+  <AsciiHeading heading={post.data.title_short ? post.data.title_short.toLowerCase() : post.data.title.toLowerCase()}>
+    <div>
+    <Heading margin={false} level={3}>{post.data.description}</Heading>
+    <p>Written on with love on {englishDate}</p>
+    </div>
+
   </AsciiHeading>
   <!-- <Section className="flow-root prose-em:italic prose-em:text-yellow" border={true} padding={true} margin={true}> -->
     <Content

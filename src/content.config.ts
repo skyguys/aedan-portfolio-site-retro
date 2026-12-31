@@ -71,8 +71,9 @@ const blog = defineCollection({
     title: z.string(), // long title
     title_short: z.string().optional(), // short title - optional
     description: z.string().optional(),
+    thumbnail: z.string(),
     date: z.iso.date('Use YYYY-MM-DD format'),
-    heading: z.string()
+    // heading: z.string()
   })
 })
 

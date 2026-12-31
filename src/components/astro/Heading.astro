@@ -4,9 +4,10 @@ interface Props{
   className?: string,
   level?: 2 | 3 | 4
   color?: 'red' | 'green' | "yellow"
+  margin?: boolean
 }
 
-const {className = '', level = 2, color = "yellow"} = Astro.props;
+const {className = '', level = 2, color = "yellow", margin=true} = Astro.props;
 
 let levelClass = "text-2xl";
 if (level == 3) levelClass = "text-xl" 
@@ -19,6 +20,6 @@ const colorMap = new Map<string, string>([
 ])
 
 ---
-<h2 class=`${className} ${levelClass} mb-2 ${colorMap.get(color)}`>
+<h2 class=`${className} ${levelClass} ${margin ? "mb-2" : ""} ${colorMap.get(color)}`>
   <slot />
 </h2>

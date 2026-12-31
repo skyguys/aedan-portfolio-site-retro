@@ -2,9 +2,12 @@
 import AsciiHeading from "@components/astro/AsciiHeading.astro";
 import Heading from "@components/astro/Heading.astro";
 import Section from "@components/astro/Section.astro";
+import ImageCollection from "@components/react/ImageCollection";
 import Link from "@components/react/Link";
+import SkeletonImage from "@components/react/SkeletonImage";
 import UnderConstruction from "@components/react/UnderConstruction";
 import Layout from "@layouts/Layout.astro";
+import { loadAstroImages } from "@lib/mediaAssets";
 import { getUrl } from "@lib/urls";
 import { getCollection } from "astro:content";
 
@@ -12,6 +15,7 @@ import { getCollection } from "astro:content";
 const posts = (await getCollection("blog")).sort(
   (a, b) => new Date(b.data.date).valueOf() - new Date(a.data.date).valueOf(),
 );
+
 ---
 
 <Layout>
@@ -26,20 +30,50 @@ const posts = (await getCollection("blog")).sort(
     padding={false}
   >
     <UnderConstruction client:load />
-    {posts.map((p) => {
+    {posts.map(async (p) => {
+      const thumbnail = await loadAstroImages([p.data.thumbnail]);
+      const englishDate = new Date(p.data.date).toLocaleDateString("en-US", {
+      year: "numeric",
+      month: "long",
+      day: "numeric",
+      timeZone: "UTC"
+    });
       return (
+
         <Link
           className="group "
           href={`${getUrl("/blog/" + p.id)}`}
           underline={false}
         >
           <Section
-            className="group-hover:border-green"
+            className="group-hover:border-green flex flex-col md:flex-row"
             color="red"
+            padding={false}
           >
-            <Heading className="group-hover:text-green" color="red">
-              {p.data.title}
-            </Heading>
+            <div class="w-1/2 p-4">
+              <Heading className="group-hover:text-green" color="red">
+                {p.data.title}
+              </Heading>
+              <Heading level={3} className="group-hover:text-green" color="red">
+                {p.data.description}
+              </Heading>
+              <p class="group-hover:text-green">Written on {englishDate}</p>
+            </div>
+            <div class="w-1/2 max-h-70">
+              {/* <ImageCollection
+                images={[thumbnail[0]]}
+              >
+              </ImageCollection> */}
+            <SkeletonImage
+              className="relative border-l-2 border-red border-dashed group-hover:border-green h-full w-full object-cover"
+              src={thumbnail[0].src}
+              srcSet={thumbnail[0].srcSet.attribute}
+              alt={thumbnail[0].alt}
+              width={thumbnail[0].attributes.width}
+              height={thumbnail[0].attributes.height}
+            />
+            </div>
+
           </Section>
         </Link>
       );
