@@ -15,7 +15,7 @@ export default function Background({}: BackgroundInterface) {
     <div
       className={`w-full h-full absolute z-0 ${
         mounted && enabled
-          ? "bg-[url('/carpet.jpg')] bg-repeat"
+          ? "bg-[url('/carpet4.jpg')] bg-repeat"
           : ""
       }`}
     />
