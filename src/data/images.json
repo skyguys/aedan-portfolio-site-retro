@@ -618,5 +618,70 @@
     "id": "site-4",
     "src": "/src/assets/site-4.png",
     "alt": "Alt text WIP."
+  },
+  {
+    "id": "plastic-death-album-cover",
+    "src": "/src/assets/plastic-death.jpg",
+    "alt": "Album cover for the album 'plastic death' by glass beach"
+  },
+  {
+    "id": "noggin-website",
+    "src": "/src/assets/noggin.jpg",
+    "alt": "The old layout for noggin.com."
+  },
+  {
+    "id": "geocities-1",
+    "src": "/src/assets/geocities-1.png",
+    "alt": "https://geocities.restorativland.org/Area51/Comet/1743/"
+  },
+  {
+    "id": "geocities-2",
+    "src": "/src/assets/geocities-2.png",
+    "alt": "https://geocities.restorativland.org/Area51/Atlantis/1109/"
+  },
+  {
+    "id": "geocities-3",
+    "src": "/src/assets/geocities-3.png",
+    "alt": "https://geocities.restorativland.org/Area51/Nebula/4156/"
+  },
+  {
+    "id": "geocities-4",
+    "src": "/src/assets/geocities-4.png",
+    "alt": "https://geocities.restorativland.org/Area51/Atlantis/2326/"
+  },
+  {
+    "id": "neocities-1",
+    "src": "/src/assets/neocities-1.png",
+    "alt": "https://ne0nbandit.art/home"
+  },
+  {
+    "id": "neocities-2",
+    "src": "/src/assets/neocities-2.png",
+    "alt": "https://patentghost.neocities.org/"
+  },
+  {
+    "id": "neocities-3",
+    "src": "/src/assets/neocities-3.png",
+    "alt": "https://combatbaby.neocities.org/"
+  },
+  {
+    "id": "neocities-4",
+    "src": "/src/assets/neocities-4.png",
+    "alt": "https://xsolimini.fr/"
+  },
+  {
+    "id": "old-site-1",
+    "src": "/src/assets/old-site-1.png",
+    "alt": "Aedan's old contact page."
+  },
+  {
+    "id": "old-site-2",
+    "src": "/src/assets/old-site-2.png",
+    "alt": "Aedan's old home page."
+  },
+  {
+    "id": "club-penguin",
+    "src": "/src/assets/club-penguin.jpg",
+    "alt": "Club penguin water dojo card game."
   }
 ]

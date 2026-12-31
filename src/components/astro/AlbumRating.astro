@@ -1,0 +1,38 @@
+---
+import figlet from "figlet";
+import Heading from "./Heading.astro";
+import Section from "./Section.astro";
+
+interface Props {
+  score: string
+  best: string
+}
+
+const { score, best } = Astro.props;
+
+
+const ascii = await figlet.text(score, {font: "Small Slant"});
+
+---
+
+<div class="flex flex-col md:flex-row gap-4">
+  <Section className="flex-1 flex-col">
+    <Heading>Favorites:</Heading>
+    <!-- <ul>
+    {
+      best.split(',').map((b) => {
+        return <li class="before:content-['-_']">{b}</li>
+      })
+    }
+    </ul> -->
+    <div class="flex flex-wrap whitespace-pre-wrap">
+      {best.split(',').map((b) => {
+        return <p class="flex-[1_0_fit-content]">{b.trim()}{" ".repeat(b.length)}</p>
+      })}
+    </div>
+  </Section>
+  <Section className="w-full md:w-auto flex-col">
+    <Heading>Score:</Heading>
+    <span aria-label={score} class="whitespace-pre text-3xl text-yellow font-bold">{ascii}</span>
+  </Section>
+</div>

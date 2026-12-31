@@ -18,19 +18,17 @@ export async function getStaticPaths() {
 const { post } = Astro.props;
 const images = await loadAstroImages(post.data.images);
 // console.log(images);
-
 ---
 
 <BaseLayout title={post.data.title}>
   <AsciiHeading heading={post.data.title.toLowerCase()}>
-    <p >{post.data.description}</p>
+    <p>{post.data.description}</p>
   </AsciiHeading>
-  <Section margin={true} className="flex flex-row flex-wrap gap-4">
-    <ImageCollection
-      images={images}
-      type="gallery"
-      client:load
-    ></ImageCollection>
+  <Section
+    border={false}
+    padding={false}
+    className="flex flex-row flex-wrap gap-4"
+  >
+    <ImageCollection images={images} type="gallery" client:load />
   </Section>
-
 </BaseLayout>

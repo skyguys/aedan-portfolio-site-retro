@@ -29,7 +29,7 @@ const projects = defineCollection({
 
 const work = defineCollection({
   loader: glob({ base: './src/content/work', pattern: '**/*.{md,mdx}' }),
-    schema: z.object({
+  schema: z.object({
     title: z.string(),
     bulletpoints: z.array(z.string()),
     primary_info: z.string(),
@@ -39,7 +39,7 @@ const work = defineCollection({
 })
 
 const tools = defineCollection({
-  loader:  glob({ base: './src/content/tools', pattern: '**/*.{md,mdx}' }),
+  loader: glob({ base: './src/content/tools', pattern: '**/*.{md,mdx}' }),
   schema: z.object({
     class_name: z.string(),
     class_name_alt: z.string().optional(),
@@ -48,7 +48,7 @@ const tools = defineCollection({
 })
 
 const photography = defineCollection({
-  loader:  glob({ base: './src/content/photography', pattern: '**/*.{md,mdx}' }),
+  loader: glob({ base: './src/content/photography', pattern: '**/*.{md,mdx}' }),
   schema: z.object({
     title: z.string(),
     description: z.string().optional(),
@@ -57,7 +57,7 @@ const photography = defineCollection({
 })
 
 const contact = defineCollection({
-  loader:  glob({ base: './src/content/contact', pattern: '**/*.{md,mdx}' }),
+  loader: glob({ base: './src/content/contact', pattern: '**/*.{md,mdx}' }),
   schema: z.object({
     title: z.string(),
     icon: z.string(),
@@ -65,4 +65,16 @@ const contact = defineCollection({
   })
 })
 
-export const collections = { siteImages, projects, work, tools, photography, contact };
+const blog = defineCollection({
+  loader: glob({ base: './src/content/blog', pattern: '**/*.{md,mdx}' }),
+  schema: z.object({
+    title: z.string(), // long title
+    title_short: z.string().optional(), // short title - optional
+    description: z.string().optional(),
+    thumbnail: z.string(),
+    date: z.iso.date('Use YYYY-MM-DD format'),
+    // heading: z.string()
+  })
+})
+
+export const collections = { siteImages, projects, work, tools, photography, contact, blog };

@@ -20,7 +20,7 @@ const contact = await getCollection("contact");
       looks like it's from 2004? Look no further!
     </p>
   </AsciiHeading>
-  <Section className="flex flex-wrap gap-4" margin={true}>
+  <Section className="flex flex-wrap gap-4" border={false} padding={false}>
     {contact.map(async (c) => {
       // const icon = await loadAstroImages([c.data.icon])
       return (
@@ -32,8 +32,7 @@ const contact = await getCollection("contact");
         >
           <Section
             className="group-hover:text-green group-hover:border-green flex flex-row items-center justify-between"
-            border={true}
-            padding={true}
+            margin={false}
             color="red"
           >
             <div
@@ -50,7 +49,7 @@ const contact = await getCollection("contact");
       );
     })}
   </Section>
-  <Section margin={true} padding={true} border={true}>
+  <Section>
     <h2 class="text-2xl mb-2 text-yellow">Form Submission</h2>
     <p>Please sent a form below if you're interested in contacting me!</p>
 
@@ -97,8 +96,18 @@ const contact = await getCollection("contact");
           required
         ></textarea>
       </div>
-      <div class="h-captcha block md:hidden" data-captcha="true" data-theme="dark" data-size="compact"></div>
-      <div class="h-captcha hidden md:block" data-captcha="true" data-theme="dark" data-size="normal"></div>
+      <div
+        class="h-captcha block md:hidden"
+        data-captcha="true"
+        data-theme="dark"
+        data-size="compact"
+      ></div>
+      <div
+        class="h-captcha hidden md:block"
+        data-captcha="true"
+        data-theme="dark"
+        data-size="normal"
+      ></div>
       <div class="flex items-stretch gap-4">
         <button
           class="border-red text-red hover:border-green hover:text-green border-2 p-2 hover:cursor-pointer text-left"

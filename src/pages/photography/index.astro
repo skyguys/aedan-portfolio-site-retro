@@ -18,13 +18,13 @@ const film = [
   "Bronica ETRSi",
   "Polaroid Sun 600",
   "Pentax IQZoom 835",
-]
+];
 
 const digital = [
   "Fujufilm XT30-II",
   "Samsung S23",
-  "Sony DCR-TRV140 Digital 8 Camcorder"
-]
+  "Sony DCR-TRV140 Digital 8 Camcorder",
+];
 
 const visitor = 0;
 ---
@@ -52,15 +52,15 @@ const visitor = 0;
         >
           <Section
             className="group-hover:border-green p-2"
-            border={true}
+            padding={false}
             color="red"
-            margin={true}
           >
             <h4 class="text-lg group-hover:text-green">{photo.data.title}</h4>
           </Section>
           <Section
             className="group-hover:border-green flex-1 w-full min-h-0"
-            border={true}
+            margin={false}
+            padding={false}
             color="red"
           >
             <SkeletonImage
@@ -76,7 +76,7 @@ const visitor = 0;
       );
     })}
   </div>
-  <Section margin={true} padding={true} border={true}>
+  <Section>
     <h2 class="text-yellow text-2xl mb-2">Photography Gear</h2>
     <p>
       A lot of people often say that a photographer's tools don't matter- but in
@@ -86,32 +86,22 @@ const visitor = 0;
   <div class="flex flex-col xs:flex-row xs:gap-4">
     <Section
       className="w-full xs:w-1/2"
-      margin={true}
-      padding={true}
-      border={true}
     >
       <h2 class="text-yellow text-2xl mb-2">Film</h2>
       <ul>
-        {
-          film.map((camera) => {
-            return (<li class="before:content-['-_']">{camera}</li>)
-          })
-        }
+        {film.map((camera) => {
+          return <li class="before:content-['-_']">{camera}</li>;
+        })}
       </ul>
     </Section>
     <Section
       className="w-full xs:w-1/2"
-      margin={true}
-      padding={true}
-      border={true}
     >
       <h2 class="text-yellow text-2xl mb-2">Digital</h2>
       <ul>
-        {
-          digital.map((camera) => {
-            return (<li class="before:content-['-_']">{camera}</li>)
-          })
-        }
+        {digital.map((camera) => {
+          return <li class="before:content-['-_']">{camera}</li>;
+        })}
       </ul>
     </Section>
   </div>

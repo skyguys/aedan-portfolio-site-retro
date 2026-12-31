@@ -1,0 +1,22 @@
+---
+interface Props {
+  float: 'left' | 'right' | 'none'
+  width: 'w-1/5' | 'w-2/5' | 'w-1/2' | 'w-3/5' | 'w-full'
+  height: 'h-75' | 'h-100' | 'h-125' | 'h-full' | 'aspect-square'
+}
+
+const { float = 'none', width = 'w-full', height = 'h-full' } = Astro.props;
+let margin = 'mr-4'
+let floatClass = ''
+let heightClass = height
+if (float === 'right') {
+  margin = 'ml-4'; floatClass = 'float-right'
+} else if (float === 'left'){
+  floatClass = 'float-left'
+}
+if (height === 'aspect-square') heightClass = 'aspect-square' 
+---
+
+<div class={`${floatClass} w-full md:${width} ${heightClass} ${margin} clear-both mb-4`}>
+  <slot />
+</div>
