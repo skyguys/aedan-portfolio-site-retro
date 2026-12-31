@@ -30,13 +30,7 @@ const aedanCarouselImages = await loadAstroImages(aedanCarouselStrings);
       far! Stay as long (or as little) as you'd like. Enjoy your stay :>
     </p>
   </AsciiHeading>
-  <Section
-    className="flex flex-col md:flex-row justify-between gap-4"
-    color="green"
-    margin={true}
-    padding={true}
-    border={true}
-  >
+  <Section className="flex flex-col md:flex-row justify-between gap-4">
     <div class="w-full h-80 md:w-2/5 md:h-auto">
       <!-- <ImageCollection></ImageCollection> -->
       <ImageCollection images={aedanCarouselImages} client:load />
@@ -68,15 +62,14 @@ const aedanCarouselImages = await loadAstroImages(aedanCarouselStrings);
   </Section>
   <Section
     className="flex md:flex-row justify-between md:max-h-100"
-    margin={true}
+    border={false}
+    padding={false}
   >
     <div class="flex flex-col md:flex-row w-full gap-4">
       <!-- <div class="w-full md:w-1/2 border-2 p-4 text-green border-green border-dashed flex-col flex-1"> -->
       <Section
         className="overflow-y-auto md:w-2/3"
-        padding={true}
-        color="green"
-        border={true}
+        margin={false}
       >
         <h2 class="text-2xl mb-2 text-yellow">Website Design Language</h2>
         <p>
@@ -89,8 +82,8 @@ const aedanCarouselImages = await loadAstroImages(aedanCarouselStrings);
           In this reflection, I've become nostalgic for the old internet. Thus,
           I decided to revamp my website into one that is a homage that
           long-lost era with a modern tech-stack{" "}
-          <span class="text-yellow">(React, Astro, Tailwind)</span>
-          {" "}as a fun challenge to myself.
+          <span class="text-yellow">(React, Astro, Tailwind)</span> as a fun
+          challenge to myself.
         </p>
         <p>
           After a long design phase, this website came out of that yearning.
@@ -110,8 +103,7 @@ const aedanCarouselImages = await loadAstroImages(aedanCarouselStrings);
       </Section>
       <Section
         className="overflow-y-auto md:w-1/3 max-h-100"
-        border={true}
-        padding={true}
+        margin={false}
         color="green"
       >
         <!-- <Image
@@ -126,12 +118,8 @@ const aedanCarouselImages = await loadAstroImages(aedanCarouselStrings);
   </Section>
   <Section
     className=""
-    border={true}
-    padding={true}
-    margin={true}
-    color="green"
   >
     <h2 class="text-2xl mb-2 text-yellow">Recent Blog Posts</h2>
-    <UnderConstruction client:idle></UnderConstruction>
+    <UnderConstruction client:idle />
   </Section>
 </Layout>

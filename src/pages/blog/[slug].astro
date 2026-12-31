@@ -2,13 +2,13 @@
 import AsciiHeading from "@components/astro/AsciiHeading.astro";
 import Heading from "@components/astro/Heading.astro";
 import Section from "@components/astro/Section.astro";
-import Link from "@components/react/Link";
-import MdxLink from "@components/react/MdxLink";
-import MdxImageCollection from "@components/astro/MdxImageCollection.astro";
+import MdxLink from "@components/mdx/MdxLink";
+import MdxImageCollection from "@components/mdx/MdxImageCollection.astro";
+import FloatContainer from "@components/mdx/FloatContainer.astro";
 import Layout from "@layouts/Layout.astro";
 import { getCollection, render } from "astro:content";
-import MdxSkeletonImage from "@components/astro/MdxSkeletonImage.astro";
-
+import YoutubeLink from "@components/mdx/YouTubeLink";
+import AlbumRating from "@components/astro/AlbumRating.astro";
 
 
 export async function getStaticPaths() {
@@ -22,25 +22,27 @@ export async function getStaticPaths() {
 
 const { post } = Astro.props;
 const { Content } = await render(post);
+
 ---
 
 <Layout>
   <AsciiHeading heading={post.data.title_short ? post.data.title_short : post.data.title}>
     {post.data.description}
   </AsciiHeading>
-  <Section className="flow-root" border={true} padding={true} margin={true}>
-    <Heading>
-      {post.data.title}
-    </Heading>
+  <!-- <Section className="flow-root prose-em:italic prose-em:text-yellow" border={true} padding={true} margin={true}> -->
     <Content
       components={{
         h2: Heading,
-        a: MdxLink,
+        MdxLink: MdxLink,
+        Youtube: YoutubeLink,
+        a: MdxLink, // fallback
         Images: MdxImageCollection,
-        Image: MdxSkeletonImage
+        Float: FloatContainer,
+        AlbumRating: AlbumRating,
+        Section: Section
       }}
     />
-  </Section>
+  <!-- </Section> -->
   <!-- <Section margin={true}>
     <AsciiHeading heading={post.data.title}>
       {post.data.description}

@@ -3,17 +3,19 @@
 interface Props{
   className?: string
   color?: "green" | "yellow" | "red" | "none"
+  mdx?: boolean
   margin?: boolean
   padding?: boolean
   border?: boolean
 }
 
-const { className, color="green", margin=false, padding=false, border=false } = Astro.props;
+const { className, color="green", margin=true, padding=true, border=true, mdx=false } = Astro.props;
 
 let marginClass = "mt-4";
 let paddingClass = "p-4";
 let borderClass = `border-2 border-${color} border-dashed`
 let colorClass = `text-${color}`
+let mdxClass = ''
 if (!margin){
   marginClass = "";
 }
@@ -26,9 +28,12 @@ if (!border){
 if (!color){
   colorClass = "";
 }
+if (mdx){
+  mdxClass = "flow-root prose-em:italic prose-em:text-yellow";
+}
 
 ---
 
-<div class={`${className} ${marginClass} ${paddingClass} ${borderClass} ${colorClass}`}>
+<div class={`${className} ${marginClass} ${paddingClass} ${borderClass} ${colorClass} ${mdxClass}`}>
   <slot />
 </div>

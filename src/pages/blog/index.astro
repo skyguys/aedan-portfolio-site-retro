@@ -1,40 +1,48 @@
 ---
-import AsciiHeading from '@components/astro/AsciiHeading.astro';
-import Heading from '@components/astro/Heading.astro';
-import Section from '@components/astro/Section.astro';
-import Link from '@components/react/Link';
-import UnderConstruction from '@components/react/UnderConstruction';
-import Layout from '@layouts/Layout.astro';
-import { getUrl } from '@lib/urls';
-import { getCollection } from 'astro:content';
+import AsciiHeading from "@components/astro/AsciiHeading.astro";
+import Heading from "@components/astro/Heading.astro";
+import Section from "@components/astro/Section.astro";
+import Link from "@components/react/Link";
+import UnderConstruction from "@components/react/UnderConstruction";
+import Layout from "@layouts/Layout.astro";
+import { getUrl } from "@lib/urls";
+import { getCollection } from "astro:content";
 
 // like java's
-const posts = (await getCollection('blog')).sort(
-  (a, b) => new Date(b.data.date).valueOf() - new Date(a.data.date).valueOf()
+const posts = (await getCollection("blog")).sort(
+  (a, b) => new Date(b.data.date).valueOf() - new Date(a.data.date).valueOf(),
 );
-
 ---
 
 <Layout>
-	<!-- <Welcome /> -->
+  <!-- <Welcome /> -->
   <AsciiHeading heading="blog">
-    <p>Here's a loose collection of my thoughts, life updates, and album reviews.</p>
+    <p>
+      Here's a loose collection of my thoughts, life updates, and album reviews.
+    </p>
   </AsciiHeading>
-  <Section margin={true}>
-    <UnderConstruction client:load></UnderConstruction>
-    {
-      posts.map((p) => {
-        return (
-            <Link className="group " href={`${getUrl("/blog/" + p.id)}`} underline={false}>
-              <Section className="group-hover:border-green" margin={true} padding={true} border={true} color="red">
-                  <Heading className="group-hover:text-green" color="red">
-                    {p.data.title}
-                  </Heading>
-              </Section>
-            </Link>
-
-        )
-      })
-    }
+  <Section
+    border={false}
+    padding={false}
+  >
+    <UnderConstruction client:load />
+    {posts.map((p) => {
+      return (
+        <Link
+          className="group "
+          href={`${getUrl("/blog/" + p.id)}`}
+          underline={false}
+        >
+          <Section
+            className="group-hover:border-green"
+            color="red"
+          >
+            <Heading className="group-hover:text-green" color="red">
+              {p.data.title}
+            </Heading>
+          </Section>
+        </Link>
+      );
+    })}
   </Section>
 </Layout>

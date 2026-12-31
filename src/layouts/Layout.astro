@@ -101,11 +101,19 @@ const currentPath = Astro.url.pathname.toString();
         <div class="max-w-[960px] w-full min-h-screen px-4 py-8 bg-dark-green">
           <Header client:idle />
           <Navbar currentPath={currentPath} client:idle transition:persist />
-          <Section className="w-full">
+          <Section
+            border={false}
+            margin={false}
+            padding={false}
+            className="w-full"
+          >
             <slot />
           </Section>
           <!-- Cannot have client:load because of cowsay -->
-          <Section margin={true}>
+          <Section
+            border={false}
+            padding={false}
+          >
             <Footer currentPath={currentPath} />
           </Section>
           <div class="flex justify-center">

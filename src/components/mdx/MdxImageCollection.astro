@@ -1,0 +1,14 @@
+---
+import ImageCollection from "@components/react/ImageCollection.jsx";
+import { loadAstroImages } from "@lib/mediaAssets";
+
+interface Props {
+  images: string[]
+}
+
+const { images} = Astro.props;
+---
+
+<div class=`clear-both`>
+  <ImageCollection client:load images={await loadAstroImages(images)} />
+</div>

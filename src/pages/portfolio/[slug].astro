@@ -22,7 +22,7 @@ const carouselImages = await loadAstroImages(post.data.images);
 ---
 
 <BaseLayout title={post.data.title}>
-  <div>
+  <article>
     <AsciiHeading heading={post.data.title.toLowerCase()}>
       <div>
         <h2 class="text-yellow text-2xl">{post.data.title_additional_info}</h2>
@@ -31,10 +31,6 @@ const carouselImages = await loadAstroImages(post.data.images);
     </AsciiHeading>
     <Section
       className="flex flex-col gap-2 "
-      border={true}
-      color="green"
-      margin={true}
-      padding={true}
     >
       <div class="flex flex-col md:flex-row gap-2 md:gap-0">
         <div class="w-full md:w-3/4">
@@ -55,10 +51,6 @@ const carouselImages = await loadAstroImages(post.data.images);
     <div class="flex flex-col lg:flex-row md:gap-4">
       <Section
         className="w-full lg:w-2/5"
-        border={true}
-        color="green"
-        margin={true}
-        padding={true}
       >
         <ul>
           {bulletpoints.map((bullet) => {
@@ -72,15 +64,11 @@ const carouselImages = await loadAstroImages(post.data.images);
       </Section>
       <Section
         className="w-full lg:w-3/5"
-        border={true}
-        color="green"
-        margin={true}
-        padding={true}
       >
         <ImageCollection images={carouselImages} client:load />
       </Section>
     </div>
-  </div>
+  </article>
 </BaseLayout>
 
 <!-- <Section border={true} color="green" margin={true} padding={true}>
