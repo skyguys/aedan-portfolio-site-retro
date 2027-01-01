@@ -42,8 +42,8 @@
 
   }
 
-  @media (min-width: 768px) { /* md breakpoint */
-    html {
+  @media (max-width: 768px) { /* md breakpoint */
+    html, body {
       font-size: 16px;
     }
   }
