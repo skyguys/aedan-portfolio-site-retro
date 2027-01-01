@@ -9,6 +9,7 @@ import Layout from "@layouts/Layout.astro";
 import { getCollection, render } from "astro:content";
 import YoutubeLink from "@components/mdx/YouTubeLink";
 import AlbumRating from "@components/astro/AlbumRating.astro";
+import { loadAstroImages } from "@lib/mediaAssets";
 
 export async function getStaticPaths() {
   const blog = await getCollection("blog");
@@ -28,9 +29,17 @@ const englishDate = new Date(post.data.date).toLocaleDateString("en-US", {
   day: "numeric",
   timeZone: "UTC",
 });
+
+const thumbnail = await loadAstroImages([post.data.thumbnail]);
 ---
 
-<Layout title={post.data.title} description={post.data.description}>
+<Layout
+  title={post.data.title}
+  description={post.data.description}
+  ogImage={thumbnail[0].src}
+  width={thumbnail[0].options.width}
+  height={thumbnail[0].options.height}
+>
   <article>
     <AsciiHeading
       heading={
