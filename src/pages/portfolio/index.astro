@@ -1,5 +1,6 @@
 ---
 import AsciiHeading from "@components/astro/AsciiHeading.astro";
+import Heading from "@components/astro/Heading.astro";
 import Section from "@components/astro/Section.astro";
 import WorkEducationSection from "@components/astro/WorkEducationSection.astro";
 import Link from "@components/react/Link";
@@ -23,7 +24,7 @@ const description = "Listed below is my work experience, projects, as well as a 
     </p>
   </AsciiHeading>
   <Section>
-    <h2 class="text-yellow text-2xl mb-2">Projects</h2>
+    <Heading>Projects</Heading>
     <p>A collection of some of the work I have done over the years!</p>
     <div class="flex flex-row flex-wrap gap-4 min-w-0">
       {projects.map((project) => {
@@ -60,11 +61,11 @@ const description = "Listed below is my work experience, projects, as well as a 
     </Section>
   </div>
   <Section>
-    <h2 class="text-yellow text-2xl mb-2">Education</h2>
+    <Heading>Education</Heading>
     <WorkEducationSection data={[education]} />
   </Section>
   <Section>
-    <h2 class="text-yellow text-2xl mb-2">Tools</h2>
+    <Heading>Tools</Heading>
     <div class="grid grid-cols-2 xs:grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-4">
       {tools.map((tool) => {
         return (
