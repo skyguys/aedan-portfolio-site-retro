@@ -23,6 +23,7 @@ const englishDate = new Date(p.data.date).toLocaleDateString("en-US", {
     className="group-hover:border-green flex flex-col md:flex-row justify-between"
     color="red"
     padding={false}
+    styled={false}
   >
     <div class={`w-full ${compact ? "md:w-4/5" : "md:w-2/3"} p-4`}>
       <Heading level={3} className="group-hover:text-green line-clamp-2 md:whitespace-normal" color="red">
@@ -39,7 +40,7 @@ const englishDate = new Date(p.data.date).toLocaleDateString("en-US", {
               >
               </ImageCollection> */}
       <SkeletonImage
-        className="relative border-t-2 md:border-l-2 border-red border-dashed group-hover:border-green h-full w-full object-cover"
+        className="relative border-t-2 md:border-l-2 md:border-t-0 border-red group-hover:border-green h-full w-full object-cover"
         src={thumbnail[0].src}
         srcSet={thumbnail[0].srcSet.attribute}
         alt={thumbnail[0].alt}

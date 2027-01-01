@@ -27,7 +27,7 @@ export function Navbar({currentPath}: NavbarProps) {
 
   return (
     // <div ref={container} className="w-full sticky top-0 overflow-x-auto bg-dark-green z-1000 border-b-2 border-dashed border-green">
-    <div ref={container} className="w-full overflow-x-auto bg-dark-green z-1000 border-b-2 border-dashed border-green">
+    <div ref={container} className="w-full overflow-x-auto bg-dark-green z-1000">
       <nav className="flex w-max min-w-full flex-row gap-x-4 gap-y-2 md:gap-8 py-4 whitespace-nowrap">
         <Navlink className="navlink" normalizedPath={normalizedPath} link={getUrl("/")} text="/home" />
         <Navlink className="navlink" normalizedPath={normalizedPath} link={getUrl("/portfolio")} text="/portfolio" />
