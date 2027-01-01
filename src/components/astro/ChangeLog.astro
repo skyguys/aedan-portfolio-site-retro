@@ -1,11 +1,12 @@
 ---
 import * as changeLog from '@data/CHANGELOG.md';
 const raw = await changeLog.rawContent().split('\n');
+const sliced = raw.slice(0, 20);
 
 ---
 
 <div class="flex flex-col gap-2">
-  {raw.map((entry) => {
+  {sliced.map((entry) => {
     let [date, title, message] = entry.split('|');
     if (title === undefined) return null;
     if (message.trim().length === 0){
