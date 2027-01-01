@@ -34,3 +34,15 @@ export async function loadAstroImages(imageKeys: string[]){
   }))
   return images;
 }
+
+export async function loadOgImage(imageKey: string){
+  const image = await getEntry("siteImages", imageKey);
+  if (image == undefined) {
+    throw Error(
+      `Image id ${image} passed to ImageWindow component is invalid.`,
+    );
+  }
+  const optimizedImage = await getImage({src: image.data.src, format: 'jpeg', width: 1200, height: 630})
+  // console.log(optimizedImage);
+  return {...optimizedImage, alt: image.data.alt, id: image.data.id};
+}
