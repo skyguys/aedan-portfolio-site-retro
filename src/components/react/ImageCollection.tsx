@@ -2,7 +2,6 @@
 import type { GetImageResult } from "astro";
 import { useEffect, useRef, useState, type TouchEvent } from "react";
 import SkeletonImage from "./SkeletonImage";
-import Section from "./Section";
 
 export interface ImageCollectionProps {
   images: (GetImageResult & {alt: string, id: string})[];

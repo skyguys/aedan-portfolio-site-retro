@@ -23,7 +23,7 @@ export function Footer({ currentPath }: FooterProps) {
 
 
   return (
-    <footer className="flex flex-col min-w-0 gap-2 md:gap-4 p-4 border-yellow border-dash border-2 overflow-hidden">
+    <footer className="flex flex-col min-w-0 gap-2 md:gap-4 p-3 md:p-5 border-yellow/70 border-2 overflow-hidden">
       <p className="text-yellow">
         Website made with React, Astro, TypeScript, and Tailwind. ASCII footer art
         from{" "}

@@ -2,7 +2,7 @@
 
 interface Props{
   className?: string
-  color?: "green" | "yellow" | "red" | "none"
+  color?: "green" | "yellow" | "red" 
   mdx?: boolean
   margin?: boolean
   padding?: boolean
@@ -10,11 +10,17 @@ interface Props{
   styled?: boolean
 }
 
+const colors = {
+  "red": "border-red/75",
+  "yellow": "border-yellow/75",
+  "green": "border-green/75"
+}
+
 const { className, color="green", margin=true, padding=true, border=true, mdx=false, styled=true } = Astro.props;
 
 let marginClass = "mt-5";
 let paddingClass = "p-3 md:p-5";
-let borderClass = `border-2 border-${color}`
+let borderClass = `border-2 ${colors[color]}`
 let colorClass = `text-${color}`
 let mdxClass = ''
 if (!margin){
@@ -35,6 +41,7 @@ if (mdx){
 
 ---
 
+<!-- fix this code because this sucks lol -->
 <div class={`${className} ${marginClass} ${paddingClass} ${borderClass} ${colorClass} ${mdxClass} ${styled ? "border-double" : ""}`}>
   <slot />
 </div>
