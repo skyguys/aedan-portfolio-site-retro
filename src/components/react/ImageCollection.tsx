@@ -173,17 +173,19 @@ export default function ImageCollection({ images, type='single'}: ImageCollectio
       <div className="flex flex-row flex-wrap gap-4">
         {images.map((image, index) => {
           return (
-          <div className="flex-[1_0_fit-content] group">
+          <div 
+            key={index}
+            className="flex-[1_0_fit-content] group"
+          >  
             {modalControls({imageName: images[index].id, controls: false})}
           
             <div className="border-2 group-hover:border-yellow" >
               <button
-                key={index}
                 className="w-full h-full  group-hover:cursor-pointer"
                 onClick={() => {setCurrentImage(index); setModalOpen(true)}}
               >
                 <SkeletonImage
-                  className="object-cover relative w-full h-50 md:h-55 lg:h-72"
+                  className="object-cover relative w-full h-50 md:h-55 lg:h-70"
                   src={image.src}
                   srcSet={image.srcSet.attribute}
                   alt={image.alt}
