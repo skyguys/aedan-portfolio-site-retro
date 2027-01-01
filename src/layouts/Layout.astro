@@ -15,19 +15,13 @@ interface Props {
   title?: string
   description?: string
   ogImage?: string
+  alt?: string,
   width?: number
   height?: number
 }
 
-const { title = "", description = "", ogImage = "/ogimage.jpg", width = 1200, height = 630 } = Astro.props;
-let ogImageType = ogImage.split('.').at(-1);
-
-// Can be potentially bad behavior if we don't have jpegs or png
-if (ogImageType === 'jpg'){
-  ogImageType = 'jpeg'
-} else{
-  ogImageType = 'png'
-}
+const { title = "", description = "", ogImage = "/ogimage.jpg", alt="", width = 1200, height = 630 } = Astro.props;
+const ogImageType = 'jpeg'
 ---
 
 <!doctype html>
@@ -106,10 +100,9 @@ if (ogImageType === 'jpg'){
     <meta property="og:image:height" content=`${height}` />
     <meta
       property="og:image:alt"
-      content="An ASCII dragon invites you to check out Aedan's website. Do you dare?"
+      content={alt === "" ? "An ASCII dragon invites you to check out Aedan's website. Do you dare?" : alt}
     />
     <meta property="og:type" content="website" />
-
     <meta name="twitter:card" content="summary_large_image" />
     <meta
       name="twitter:title"
@@ -129,7 +122,7 @@ if (ogImageType === 'jpg'){
     />
     <meta
       name="twitter:image:alt"
-      content="An ASCII dragon invites you to check out Aedan's website. Do you dare?"
+      content={alt === "" ? "An ASCII dragon invites you to check out Aedan's website. Do you dare?" : alt}
     />
   </head>
   <body>

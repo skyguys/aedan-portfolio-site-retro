@@ -3,7 +3,7 @@ import { getCollection, render } from "astro:content";
 import BaseLayout from "../../layouts/Layout.astro";
 import AsciiHeading from "@components/astro/AsciiHeading.astro";
 import Section from "@components/astro/Section.astro";
-import { loadAstroImages } from "@lib/mediaAssets";
+import { loadAstroImages, loadOgImage } from "@lib/mediaAssets";
 import ImageCollection from "@components/react/ImageCollection";
 import Link from "@components/react/Link";
 
@@ -19,14 +19,16 @@ export async function getStaticPaths() {
 const { post } = Astro.props;
 const bulletpoints: string[] = post.data.bulletpoints;
 const carouselImages = await loadAstroImages(post.data.images);
+const thumbnail = await loadOgImage(post.data.images[0]);
 ---
 
 <BaseLayout
   title={post.data.title}
   description={post.data.description}
-  ogImage={carouselImages[0].src}
-  width={carouselImages[0].options.width}
-  height={carouselImages[0].options.height}
+  ogImage={thumbnail.src}
+  alt={thumbnail.alt}
+  width={thumbnail.attributes.width}
+  height={thumbnail.attributes.height}
 >
   <AsciiHeading heading={post.data.title.toLowerCase()}>
     <div>

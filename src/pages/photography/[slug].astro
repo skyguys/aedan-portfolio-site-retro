@@ -1,5 +1,5 @@
 ---
-import { loadAstroImages } from "@lib/mediaAssets";
+import { loadAstroImages, loadOgImage } from "@lib/mediaAssets";
 import BaseLayout from "../../layouts/Layout.astro";
 import { getCollection } from "astro:content";
 import Section from "@components/astro/Section.astro";
@@ -17,15 +17,17 @@ export async function getStaticPaths() {
 
 const { post } = Astro.props;
 const images = await loadAstroImages(post.data.images);
+const thumbnail = await loadOgImage(post.data.images[0])
 // console.log(images);
 ---
 
 <BaseLayout
   title={post.data.title}
   description={post.data.description}
-  ogImage={images[0].src}
-  width={images[0].options.width}
-  height={images[0].options.height}
+  ogImage={thumbnail.src}
+  alt={thumbnail.alt}
+  width={thumbnail.attributes.width}
+  height={thumbnail.attributes.height}
 >
   <AsciiHeading heading={post.data.title.toLowerCase()}>
     <p>{post.data.description}</p>
