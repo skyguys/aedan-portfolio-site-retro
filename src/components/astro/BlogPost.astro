@@ -31,7 +31,7 @@ const englishDate = new Date(p.data.date).toLocaleDateString("en-US", {
       {!compact && <Heading level={4} className="group-hover:text-green" color="red">
         {p.data.description}
       </Heading>}
-      <p class="group-hover:text-green">Written on {englishDate}</p>
+      <p class="group-hover:text-green">Written on <time datetime={p.data.date}>{englishDate}</time></p>
     </div>
     <div class={`${!compact ? "w-full md:w-1/3 h-60" : "hidden md:block md:w-1/5 md:h-40"} `}>
       {/* <ImageCollection

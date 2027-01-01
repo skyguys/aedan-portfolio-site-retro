@@ -43,20 +43,22 @@ console.log(thumbnail);
   height={thumbnail.attributes.height}
 >
   <article>
-    <AsciiHeading
-      heading={
-        post.data.title_short
-          ? post.data.title_short.toLowerCase()
-          : post.data.title.toLowerCase()
-      }
-    >
-      <div>
-        <Heading margin={false} level={3}>
-          {post.data.description}
-        </Heading>
-        <p>Written on with love on {englishDate}</p>
-      </div>
-    </AsciiHeading>
+    <header>
+      <AsciiHeading 
+        heading={
+          post.data.title_short
+            ? post.data.title_short.toLowerCase()
+            : post.data.title.toLowerCase()
+        }
+      >
+        <div>
+          <Heading margin={false} level={2}>
+            {post.data.description}
+          </Heading>
+          <p>Written on with love on <time datetime={post.data.date}>{englishDate}</time></p>
+        </div>
+      </AsciiHeading>
+    </header>
     <!-- <Section className="flow-root prose-em:italic prose-em:text-yellow" border={true} padding={true} margin={true}> -->
     <Content
       components={{
