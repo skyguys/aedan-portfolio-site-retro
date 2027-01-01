@@ -90,14 +90,15 @@ export default function ImageCollection({ images, type='single'}: ImageCollectio
 
     return (
       <div className="border-2 group-hover:border-yellow group-hover:text-yellow shrink-0 flex flex-row justify-between p-1 ">
-        <div>
-          <span className="truncate">{controls && images.length > 1 ? `${currentImage+1}/${images.length} : `: ""}{imageName}</span>
+        <div className="truncate">
+          <span className="w-full">{controls && images.length > 1 ? `${currentImage+1}/${images.length} : `: ""}{imageName}</span>
         </div>
-        <div>
+        <div className="flex flex-row">
           {controls && images.length > 1 && <>
           <button
             ref={left}
             onClick={() => {updateIndex(false)}}
+            aria-label="Previous Image"
           >
             <span
               className="cursor-pointer text-xl text-yellow text-right  hover:bg-green hover:text-dark-green">&lt;&lt;
@@ -106,6 +107,7 @@ export default function ImageCollection({ images, type='single'}: ImageCollectio
           <button
             ref={right}
             onClick={() => {updateIndex(true)}}
+            aria-label="Next Image"
           >
             <span className="cursor-pointer text-xl text-yellow  text-right  hover:bg-green hover:text-dark-green">&gt;&gt;</span>
           </button> </>}
@@ -122,6 +124,7 @@ export default function ImageCollection({ images, type='single'}: ImageCollectio
             <span className="cursor-pointer text-xl text-yellow text-right hover:bg-green hover:text-dark-green">\/</span>
           </button>}
           {close && <button
+            aria-label="Close"
             onClick={() => {setModalOpen(false)}}
           >
             <span className="ml-2 cursor-pointer text-xl text-yellow text-right hover:bg-green hover:text-dark-green">XX</span>
@@ -205,7 +208,7 @@ export default function ImageCollection({ images, type='single'}: ImageCollectio
       onTouchEnd={() => handleTouchEnd()} 
       className="fixed w-full h-full inset-0 z-2000"
     >
-      <div className="w-full h-full bg-dark-green/95 flex flex-col">
+      <div className="w-full h-full bg-dark-green/95 flex flex-col z-10">
         <div className="flex w-full h-full items-center justify-center">
           {images.map((image, index) => (
             currentImage === index && (
@@ -216,7 +219,7 @@ export default function ImageCollection({ images, type='single'}: ImageCollectio
               >
                 {modalControls({close: true})}
                 <div
-                  className="border-2 border-green w-full flex-1 p-4"
+                  className="border-2 border-green w-full flex-1 p-2 md:p-4"
                 >
                   <SkeletonImage
                     className="absolute inset-0 w-full h-full object-contain"
@@ -229,7 +232,7 @@ export default function ImageCollection({ images, type='single'}: ImageCollectio
                   >
                   </SkeletonImage>
                 </div>
-                <div className="border-2 border-green p-4">
+                <div className="border-2 border-green p-2 md:p-4">
                   <span>
                     {image.alt}
                   </span>
