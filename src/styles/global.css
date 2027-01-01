@@ -39,6 +39,13 @@
     background-attachment: fixed;
 
     font-size: 18px;
+
+  }
+
+  @media (max-width: 768px) { /* md breakpoint */
+    html, body {
+      font-size: 16px;
+    }
   }
 
   p {
