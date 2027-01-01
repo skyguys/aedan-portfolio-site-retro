@@ -1,5 +1,6 @@
 ---
 import AsciiHeading from "@components/astro/AsciiHeading.astro";
+import Heading from "@components/astro/Heading.astro";
 import Section from "@components/astro/Section.astro";
 import Link from "@components/react/Link";
 import SkeletonImage from "@components/react/SkeletonImage";
@@ -73,7 +74,7 @@ const description = "When I entered college, I unfortunately entered the very ex
     })}
   </div>
   <Section>
-    <h2 class="text-yellow text-2xl mb-2">Photography Gear</h2>
+    <Heading>Photography Gear</Heading>
     <p>
       A lot of people often say that a photographer's tools don't matter- but in
       case you were interested in what I use, here's my gear!
@@ -83,7 +84,7 @@ const description = "When I entered college, I unfortunately entered the very ex
     <Section
       className="w-full xs:w-1/2"
     >
-      <h2 class="text-yellow text-2xl mb-2">Film</h2>
+      <Heading>Film</Heading>
       <ul>
         {film.map((camera) => {
           return <li class="before:content-['-_']">{camera}</li>;
@@ -93,7 +94,7 @@ const description = "When I entered college, I unfortunately entered the very ex
     <Section
       className="w-full xs:w-1/2"
     >
-      <h2 class="text-yellow text-2xl mb-2">Digital</h2>
+      <Heading>Digital</Heading>
       <ul>
         {digital.map((camera) => {
           return <li class="before:content-['-_']">{camera}</li>;

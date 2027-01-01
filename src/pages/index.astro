@@ -10,6 +10,7 @@ import Link from "@components/react/Link";
 import UnderConstruction from "@components/react/UnderConstruction";
 import { getCollection } from "astro:content";
 import BlogPost from "@components/astro/BlogPost.astro";
+import Heading from "@components/astro/Heading.astro";
 
 const aedanCarouselStrings = [
   "aedan-photo-3",
@@ -43,7 +44,7 @@ const filteredPosts = posts.slice(0, 3);
       <ImageCollection images={aedanCarouselImages} client:load />
     </div>
     <div class="w-full md:w-3/5">
-      <h2 class="text-2xl mb-2 text-yellow">ABOUT ME</h2>
+      <Heading>ABOUT ME</Heading>
       <p>
         Hi, I'm Aedan! I'm a recent computer science graduate from UC Irvine
         based in the Los Angeles Metropolitan area. I currently work on the
@@ -78,7 +79,7 @@ const filteredPosts = posts.slice(0, 3);
         className="overflow-y-auto md:w-2/3"
         margin={false}
       >
-        <h2 class="text-2xl mb-2 text-yellow">Website Design Language</h2>
+        <Heading>Website Design Language</Heading>
         <p>
           Lately, I've been finding myself reminiscing the old internet a bit.
           Memories of going onto noggin.com to play Flash games or looking up
@@ -118,7 +119,7 @@ const filteredPosts = posts.slice(0, 3);
           alt="test123"
         >
         </Image> -->
-        <h2 class="text-2xl mb-2 text-yellow">Changelog</h2>
+        <Heading>Changelog</Heading>
         <ChangeLog />
       </Section>
     </div>
@@ -126,7 +127,7 @@ const filteredPosts = posts.slice(0, 3);
   <Section
     className="max-h-100 md:max-h-none overflow-y-auto"
   >
-    <h2 class="text-2xl mb-2 text-yellow">Recent Blog Posts</h2>
+    <Heading>Recent Blog Posts</Heading>
     <!-- <UnderConstruction client:idle /> -->
      {
       filteredPosts.map((p) => {

@@ -27,6 +27,7 @@
 @layer base {
   html, body {
     font-family: Jetbrains Mono, monospace;
+    /* letter-spacing:0.05px; */
     background-color: #0a0a05;
 
     /* Fill has %23 encoding for # */
@@ -36,10 +37,12 @@
     /* Ensures it tiles infinitely in both directions (Default behavior) */
     background-repeat: repeat; 
     background-attachment: fixed;
+
+    font-size: 18px;
   }
 
   p {
-    margin-bottom: 0.5rem; 
+    margin-bottom: 1rem; 
   }
 }
 
